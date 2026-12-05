@@ -1,0 +1,57 @@
+<section id="dateimpact" class="panel active">
+  <div class="title-row">
+    <div>
+      <h2>Date wise impact</h2>
+      <div class="sub">Formula: HSD % change × 50% = expected freight % change</div>
+    </div>
+    <button class="btn" onclick="resetAll()">Reset filters</button>
+  </div>
+
+  <div class="kpi-strip">
+    <div class="kpi"><div class="label">Latest freight</div><div class="value" id="latest">Rs 3,623</div></div>
+    <div class="kpi"><div class="label">Current HSD rate</div><div class="value" id="latestHsd">Rs 381.77</div></div>
+    <div class="kpi"><div class="label">Recommended freight</div><div class="value accent" id="recFreight">—</div></div>
+    <div class="kpi"><div class="label">Adjustment vs current freight</div><div class="value" id="recDiff">—</div></div>
+  </div>
+
+  <div class="card">
+    <b>Recommendation trail — date-by-date since the last freight change</b>
+    <p id="trailSubtitle" class="sub" style="margin:0 0 12px"></p>
+    <div class="wrap"><table><thead><tr>
+      <th>HSD Reading Date</th><th>Current HSD</th><th>HSD % Change vs Last Freight</th><th>Recommended Freight</th>
+    </tr></thead><tbody id="trailRows"></tbody></table></div>
+  </div>
+
+  <div class="card">
+    <b>Filters</b>
+    <div class="controls">
+      <div><label>From date</label><input id="from" type="date" value="2026-06-27"></div>
+      <div><label>To date</label><input id="to" type="date" value="2026-09-09"></div>
+      <div><label>Month</label>
+        <select id="month">
+          <option value="all">All</option><option value="06">June</option><option value="07">July</option><option value="08">August</option><option value="09">September</option>
+        </select>
+      </div>
+      <div><label>Status</label>
+        <select id="status">
+          <option>All</option><option>Aligned</option><option>Over Adjusted</option><option>Under Adjusted</option><option>Direction Mismatch</option><option>Basis Pending</option>
+        </select>
+      </div>
+      <div><label>Fuel movement</label>
+        <select id="fuel"><option>All</option><option>Positive</option><option>Negative</option></select>
+      </div>
+      <div><label>Formula impact %</label><input id="impact" type="number" value="50" min="0" max="100"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <b>Date wise formula impact</b>
+    <div class="wrap"><table><thead><tr>
+      <th>Freight Date</th><th>HSD Basis</th><th>Old HSD</th><th>Current HSD</th><th>HSD Diff.</th><th>HSD %</th><th>Old Freight</th><th>50% Impact</th><th>Expected Inc/Dec</th><th>Expected New Freight</th><th>Actual Freight</th><th>Actual Inc/Dec</th><th>Actual %</th><th>Variance pp</th><th>Status</th><th>Recommendation</th><th>Actions</th>
+    </tr></thead><tbody id="auditRows"></tbody></table></div>
+  </div>
+
+  <div class="notice">
+    <b>Note, 09-Sep —</b> Rs 3,623 is included as the latest actual freight rate. Its exact HSD revision-basis date has not been supplied, so it is marked <b>Basis Pending</b> rather than inventing a comparison period. Fill it in and hit <b>Save</b> on the Calculator tab to fix this automatically.
+  </div>
+</section>

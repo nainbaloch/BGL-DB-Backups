@@ -1,0 +1,13 @@
+{
+  "name": "dev-bgl-freight-fuel",
+  "plugins": [
+    {
+      "name": "bgl-freight-fuel",
+      "source": "./bgl-freight-fuel",
+      "version": "0.1.0",
+      "description": "BGL Freight & Fuel WPF app control: SQLite DB access, freight calculator, app launch/stop, window automation, report export, DB backup",
+      "displayName": "BGL Freight & Fuel",
+      "category": "utilities"
+    }
+  ]
+}

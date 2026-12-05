@@ -1,0 +1,25 @@
+=== BGL Workbook Import Reconciliation ===
+Workbook : C:\Users\BGL Test T1\Downloads\BGL_Freight_Fuel_New_Integrated_App\SourceFiles\BGL_Freight_Fuel_Master_V2_UPDATED_24-Oct-2026.xlsx
+SHA256   : FC7042E3F0E4585BD52333B264F89CFF61A2E05D1361520B2B74E84F27578CFC
+Started  : 2026-12-04 06:32:11 +05:00
+Finished : 2026-12-04 06:32:15 +05:00
+
+[Freight] Freight: examined=25 inserted=25 updated=0 unchanged=0 skipped=0 flagged=2
+[HSD Fuel] HSD Fuel: examined=117 inserted=117 updated=0 unchanged=0 skipped=0 flagged=5
+   FLAG HSD Fuel row 38: NON-NUMERIC pct: '−25.9%' (original text preserved in flag)
+[Daily Impact] Daily Impact: examined=38 inserted=38 updated=0 unchanged=0 skipped=0 flagged=0
+
+Notes:
+   NOTE Workbook ke 1 drawing object names ClosedXML-incompatible the (invalid characters) — sanitized TEMP COPY par import hua. Source workbook untouched (SHA256 original ka verify hota hai).
+
+Conflicts requiring management review (silently resolve NAHI kiye):
+   CONFLICT Freight row 15: TOTAL MISMATCH — total 3388 ≠ new_market 2888 + new_retail 546 (announcement basis? review)
+   CONFLICT Freight row 27: INVALID DATE — End 'today' unparseable (original preserved)
+   CONFLICT HSD Fuel row 38: NON-NUMERIC pct: '−25.9%' (original text preserved in flag)
+   CONFLICT HSD Fuel row 55: DUPLICATE SOURCE (occurrence 2 of identical start/end/old/new — row preserved, merge NAHI kiya)
+   CONFLICT HSD Fuel row 56: DUPLICATE SOURCE (occurrence 3 of identical start/end/old/new — row preserved, merge NAHI kiya)
+   CONFLICT HSD Fuel row 70: INVALID DATE — End 01-Aug-26 < Start 13-Aug-26 (original preserved)
+   CONFLICT HSD Fuel row 119: INVALID DATE — End 22-Oct-26 < Start 24-Oct-26 (original preserved)
+
+Field mapping:
+   Freight: C->effective_date, D->period_end (raw preserved; 'today' = INVALID DATE flag), E->old_market, F/G->inc/pct_market (cached), H->new_market, I->old_retail, J/K->inc/new_retail, L->pct_retail (cached), M->total_freight (cached), N->remarks; B('Freight' constant label) -> represented by source_sheet. '-' in retail INC/New/Percent = approved no-change convention -> NULL (no flag). HSD Fuel: C->start_date, D->end_date (raw preserved), E->old_rate, F->new_rate, G->inc (cached), H->pct (cached; non-numeric text -> NULL + NON-NUMERIC flag, original text preserved in flag), I->remarks; B('HSD') -> source_sheet. Daily Impact: A->impact_date, B->diesel_rate, C->current_rate, D..K->percent/calc columns (cached), L->source_url, M->status. All rows: source_sheet + source_row traceability; formulas se CACHED values (koi recalculation nahi); freight.hsd_basis_status hamesha 'BASIS PENDING' (workbook me basis columns nahi — infer NAHI hota).

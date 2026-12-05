@@ -1,0 +1,75 @@
+BGL Freight & Fuel — Freight Impact, November 2026 — Net Difference ka poora hisab
+================================================================================
+Generated: 2026-12-02   Source: live DB %LOCALAPPDATA%\BGLFreightFuel\data\bgl.sqlite3
+
+ANSWER 1 — "-63,319 GREEN kyun hai?"
+--------------------------------------------------------------------------------
+Code convention (Models/FreightImpactModels.cs:105-106):
+    /// Expected - Actual. Positive = freight shortfall (RED), negative = excess received (GREEN).
+    public double? Difference => ExpectedAmount - ActualAmount;
+
+  Difference = Expected - Actual
+    Positive (>)  -> Expected zyada tha, Actual kam mila = SHORTFALL  = RED
+    Negative (<)  -> Expected kam tha,  Actual zyada mila = EXCESS    = GREEN
+
+  Is liye -63,319 GREEN hai: Actual (31,650,755) > Expected (31,587,436),
+  yaani 63,319 zyada receive hua. Ye LOSS nahi — ye EXCESS hai.
+
+ANSWER 2 — "-63,319 kaise howa?"
+--------------------------------------------------------------------------------
+  ACTUAL   = 31,650,755   (har din: Tons x era freight rate)
+  EXPECTED = 31,587,436   (har din: Tons x engine recommended rate, HSD-based)
+  DIFF     = Expected - Actual = 31,587,436 - 31,650,755 = -63,319
+
+  Totals: 8,795 MT / 142 trips
+  Avg per ton: Actual 3,599.85 | Expected 3,592.59 (farq 7.26/ton)
+
+ANSWER 3 — "Ye hisab galat hai?"
+--------------------------------------------------------------------------------
+NAHI — hisab sahi hai. Har din ka app-screen value match kiya (mismatch sirf +/-1 rupee
+jo app market/retail ko alag round karta hai, maine combined round kiya).
+
+Day-by-day (APP se match):
+DATE        TON TRIPS   HSD   ERA    EXPECTED/T      EXPECTED       ACTUAL        DIFF
+2026-11-01    0     0  403  3703       3771.45             0            0           0
+2026-11-02  370     7  403  3703       3771.45     1,395,435    1,370,110    25,325  R
+2026-11-03  430     7  395  3703       3733.75     1,605,513    1,592,290    13,223  R
+2026-11-04  430     8  392  3703       3715.87     1,597,826    1,592,290     5,536  R
+2026-11-05  155     3  388  3703       3697.85       573,168      573,965       -797  G
+2026-11-06  215     4  382  3703       3670.84       789,231      796,145     -6,914  G
+2026-11-07  275     5  378  3703       3650.20     1,003,805    1,018,325    -14,520  G
+2026-11-08  250     5  378  3703       3650.20       912,550      925,750    -13,201  G
+2026-11-09  370     7  378  3604       3650.20     1,350,573    1,333,480    17,093  R
+2026-11-10  355     6  378  3604       3650.20     1,295,821    1,279,420    16,401  R
+2026-11-11  365     7  371  3604       3616.19     1,319,911    1,315,460     4,451  R
+2026-11-12  275     5  364  3604       3582.19       985,103      991,100     -5,998  G
+2026-11-13  310     6  360  3604       3562.76     1,104,456    1,117,240    -12,784  G
+2026-11-14  250     5  360  3604       3562.76       890,690      901,000    -10,310  G
+2026-11-15  215     4  360  3604       3562.76       765,994      774,860     -8,866  G
+2026-11-16  250     5  360  3604       3562.76       890,690      901,000    -10,310  G
+2026-11-17  465     9  358  3544       3553.05     1,652,166    1,647,960     4,206  R
+2026-11-18  300     5  358  3544       3553.05     1,065,914    1,063,200     2,713  R
+2026-11-19  260     5  355  3544       3538.47       920,003      921,440     -1,437  G
+2026-11-20  310     6  355  3544       3538.47     1,096,926    1,098,640     -1,714  G
+2026-11-21  300     5  357  3544       3548.19     1,064,456    1,063,200     1,256  R
+2026-11-22  330     6  357  3544       3548.19     1,170,902    1,169,520     1,382  R
+2026-11-23  270     5  357  3544       3548.19       958,011      956,880     1,131  R
+2026-11-24  275     1  357  3544       3548.19       975,752      974,600     1,152  R
+2026-11-25  415     7  353  3544       3528.76     1,464,434    1,470,760     -6,325  G
+2026-11-26  280     1  348  3544       3504.47       981,251      992,320    -11,069  G
+2026-11-27  265     1  346  3544       3494.75       926,110      939,160    -13,050  G
+2026-11-28  250     1  346  3544       3494.75       873,688      886,000    -12,312  G
+2026-11-29  250     5  346  3544       3494.75       873,688      886,000    -12,312  G
+2026-11-30  310     1  346  3544       3494.75     1,083,374    1,098,640    -15,266  G
+------------------------------------------------------------------------------------------------
+TOTAL      8795   142            3592.59    31,587,436   31,650,755    -63,319
+
+  RED = 15 din   |   GREEN = 14 din   |   01-Nov zero-ton (entry nahi)
+
+NOTE (design, bug nahi):
+  ACTUAL   = freight_rates history se era rate (3,703 -> 3,604 -> 3,544)
+  EXPECTED = approved engine, frozen baselines (Market 3128 @ HSD 403.32, Retail 500 @ 255.14,
+             CurrentTotal 3703) + 50% pass-through, live HSD se
+  Is liye jab HSD girta hai Expected/T girta hai (3,771 -> 3,495), jabki Actual era rate par
+  tikka rehta hai — farq yahin se aata hai. Ye approved engine ka behaviour hai
+  (FreightCalculator.cs + golden tests), isko change karna business-rule change hoga.

@@ -1,0 +1,26 @@
+[
+ {
+  "id": "dateimpact",
+  "folder": "1-date-wise-impact",
+  "page": "date-wise-impact.html",
+  "title": "Date wise Impact"
+ },
+ {
+  "id": "freight",
+  "folder": "2-freight-history",
+  "page": "freight-history.html",
+  "title": "Freight History"
+ },
+ {
+  "id": "hsd",
+  "folder": "3-hsd-history",
+  "page": "hsd-history.html",
+  "title": "HSD History"
+ },
+ {
+  "id": "calc",
+  "folder": "4-calculator",
+  "page": "calculator.html",
+  "title": "Calculator"
+ }
+]

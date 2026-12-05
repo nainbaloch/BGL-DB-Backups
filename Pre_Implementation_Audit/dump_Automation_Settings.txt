@@ -1,0 +1,22 @@
+===== SHEET: Automation Settings (23x5) =====
+  A1: SETTING | B1: VALUE | C1: NOTES
+  A2: Market Diesel Base Rate | B2: 403.32 | C2: Baseline at latest approved Market Freight revision
+  A3: Current Market Base Rate | B3: 3128 | C3: Approved implemented Market Rate
+  A4: Current Retail Rate | B4: 575 | C4: Approved implemented Retail Rate
+  A5: Current Combined Freight | B5: 3703 | C5: Implemented rate; must not auto-change with Diesel
+  A6: Original Retail Base | B6: 500 | C6: Approved retail base
+  A7: Diesel Freight Pass-through | B7: 0.5 | C7: Locked business rule
+  A8: Original Retail Diesel Base | B8: 255.14 | C8: Retail cumulative Diesel base
+  A9: PSO Official Archive | B9: https://psopk.com/fuel-prices/pol/archives | C9: Primary official source
+  A10: Report Date | B10: 2026-10-24 | C10: Python updater sets current run date
+  A11: Latest Effective Diesel Date | B11: 2026-10-24 | C11: Latest official PSO effective date as at 24-Oct-2026
+  A12: Latest Diesel Rate | B12: 393.66 | C12: HI-CETANE DIESEL EURO 5; source: PSO POL Archive
+  A13: Sender Email | C13: Editable
+  A14: To | C14: Editable
+  A15: CC | C15: Editable
+  A16: Auto Check Time | B16: 09:00 | C16: Pakistan time
+  A17: Auto Email On Rate Change | B17: FORMULA[=TRUE()] => True | C17: No duplicate email if unchanged
+  A18: Summary Print Range | B18: A1:T42 | C18: A4 Landscape one-page target
+  A19: Summary History Window | B19: 24 | C19: Latest 24 calendar days on Summary
+  A20: Last Data Update | B20: 2026-10-24 | C20: Updated through 24-Oct-2026 using official PSO archive and carry-forward dates
+  E23: -0.00689278984429238

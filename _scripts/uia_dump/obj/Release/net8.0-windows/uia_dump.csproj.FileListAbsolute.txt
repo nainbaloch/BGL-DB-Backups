@@ -1,0 +1,14 @@
+C:\Users\BGL Test T1\Downloads\BGL_Freight_Fuel_New_Integrated_App\_scripts\uia_dump\bin\Release\net8.0-windows\uia_dump.exe
+C:\Users\BGL Test T1\Downloads\BGL_Freight_Fuel_New_Integrated_App\_scripts\uia_dump\bin\Release\net8.0-windows\uia_dump.deps.json
+C:\Users\BGL Test T1\Downloads\BGL_Freight_Fuel_New_Integrated_App\_scripts\uia_dump\bin\Release\net8.0-windows\uia_dump.runtimeconfig.json
+C:\Users\BGL Test T1\Downloads\BGL_Freight_Fuel_New_Integrated_App\_scripts\uia_dump\bin\Release\net8.0-windows\uia_dump.dll
+C:\Users\BGL Test T1\Downloads\BGL_Freight_Fuel_New_Integrated_App\_scripts\uia_dump\bin\Release\net8.0-windows\uia_dump.pdb
+C:\Users\BGL Test T1\Downloads\BGL_Freight_Fuel_New_Integrated_App\_scripts\uia_dump\obj\Release\net8.0-windows\uia_dump.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\BGL Test T1\Downloads\BGL_Freight_Fuel_New_Integrated_App\_scripts\uia_dump\obj\Release\net8.0-windows\uia_dump.AssemblyInfoInputs.cache
+C:\Users\BGL Test T1\Downloads\BGL_Freight_Fuel_New_Integrated_App\_scripts\uia_dump\obj\Release\net8.0-windows\uia_dump.AssemblyInfo.cs
+C:\Users\BGL Test T1\Downloads\BGL_Freight_Fuel_New_Integrated_App\_scripts\uia_dump\obj\Release\net8.0-windows\uia_dump.csproj.CoreCompileInputs.cache
+C:\Users\BGL Test T1\Downloads\BGL_Freight_Fuel_New_Integrated_App\_scripts\uia_dump\obj\Release\net8.0-windows\uia_dump.dll
+C:\Users\BGL Test T1\Downloads\BGL_Freight_Fuel_New_Integrated_App\_scripts\uia_dump\obj\Release\net8.0-windows\refint\uia_dump.dll
+C:\Users\BGL Test T1\Downloads\BGL_Freight_Fuel_New_Integrated_App\_scripts\uia_dump\obj\Release\net8.0-windows\uia_dump.pdb
+C:\Users\BGL Test T1\Downloads\BGL_Freight_Fuel_New_Integrated_App\_scripts\uia_dump\obj\Release\net8.0-windows\uia_dump.genruntimeconfig.cache
+C:\Users\BGL Test T1\Downloads\BGL_Freight_Fuel_New_Integrated_App\_scripts\uia_dump\obj\Release\net8.0-windows\ref\uia_dump.dll

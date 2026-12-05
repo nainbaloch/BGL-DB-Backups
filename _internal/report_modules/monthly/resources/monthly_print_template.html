@@ -1,0 +1,19 @@
+<!doctype html><html lang="{{LANG}}" dir="{{DIR}}"><head><meta charset="utf-8"><title>{{MONTH}} — BGL</title>
+<style>
+@page{size:A4 landscape;margin:9mm 11mm}*{box-sizing:border-box}
+body{font:10px/1.5 "Noto Naskh Arabic","Noto Sans Arabic","DejaVu Sans",Arial,sans-serif;color:#163048;margin:0}
+.page{page-break-after:always;break-after:page;height:187mm;overflow:hidden}.page:last-child{page-break-after:auto;break-after:auto}
+header{display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid #186481;padding:3mm 0}
+.logo{height:18mm;width:30mm;object-fit:contain}h1{font-size:18px;margin:0}h2{font-size:13px;margin:5mm 0 2mm}
+.cards{display:flex;gap:3mm;margin:7mm 0 6mm}.card{background:#eaf3f8;border-top:3px solid #176481;flex:1;text-align:center;padding:3mm 1mm;min-height:24mm}
+.card small{display:block;font-size:10px}.card b{display:block;font-size:15px;margin-top:2mm;direction:ltr;unicode-bidi:isolate}
+table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:10px}th,td{border:1px solid #c4d7e4;text-align:center;padding:3px 2px;white-space:nowrap}
+th{background:#176481;color:#fff}tbody tr:nth-child(even){background:#edf5f8}.total{font-weight:bold;background:#dceaf2!important}
+.gap.high{color:#bf1818!important;font-weight:800}.gap.low{color:#08783d!important;font-weight:800}.gap.even{color:#17334b}
+.notice{font-size:10px;padding:3mm 0;color:#734900}footer{border-top:1px solid #bdd1df;padding-top:2mm;margin-top:4mm;font-size:9px}
+</style></head><body>
+<section class="page"><header><div><h1>{{MONTH}} — {{TITLE}}</h1><div>BRIDGELINE GLOBAL LOGISTICS PVT LTD</div></div>{{LOGO}}</header>
+<div class="cards">{{CARDS}}</div><h2>{{SUMMARY_TITLE}}</h2>{{PERIOD_TABLE}}<p class="notice">{{NOTICE}}</p><footer>{{COVERAGE}} | {{SOURCE}} | PAGE 1 / 2</footer></section>
+<section class="page"><header><div><h1>{{DAILY_TITLE}}</h1><div>{{MONTH}} — {{COVERAGE}}</div></div>{{LOGO}}</header>
+<h2>{{DAILY_TITLE}}</h2>{{DAILY_TABLE}}<footer>{{SOURCE}} | PAGE 2 / 2</footer></section>
+</body></html>

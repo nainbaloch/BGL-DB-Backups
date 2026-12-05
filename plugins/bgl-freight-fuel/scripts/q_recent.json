@@ -1,0 +1,1 @@
+{"jsonrpc": "2.0", "id": 12, "method": "tools/call", "params": {"name": "db_query", "arguments": {"sql": "SELECT impact_date, diesel_rate, current_rate, recommended, impact, status, deleted_at FROM daily_impact ORDER BY impact_date DESC LIMIT 12", "params": []}}}

@@ -1,0 +1,1 @@
+{"jsonrpc": "2.0", "id": 11, "method": "tools/call", "params": {"name": "db_query", "arguments": {"sql": "SELECT sql FROM sqlite_master WHERE type='table' AND name IN ('daily_impact','freight_rates','hsd_rates')", "params": []}}}

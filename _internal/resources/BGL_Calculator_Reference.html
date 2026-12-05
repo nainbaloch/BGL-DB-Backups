@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=5,viewport-fit=cover">
+<meta name="theme-color" content="#0F1B3D">
+<meta name="description" content="Bridgeline Global Logistics — HSD-linked freight rate control, audit and formula compliance tracker.">
+<title>Bridgeline Global Logistics — Freight Rate Control v2.0</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1B2233; --muted:#68708A; --faint:#9AA1B5;
+  --bg:#F1F2F6; --surface:#FFFFFF; --line:#E1E4EC; --line-strong:#CDD2DF;
+  --navy:#16244A; --navy2:#223564;
+  --gold:#A9762F; --gold-soft:#F4ECDF;
+  --green:#146C52; --green-soft:#E7F2ED;
+  --amber:#9C6B14; --amber-soft:#FBF0DD;
+  --blue:#2C5F91; --blue-soft:#E9F0F8;
+  --red:#A83246; --red-soft:#F8E9EC;
+}
+[data-theme="dark"]{
+  --ink:#E6EAF2; --muted:#9AA3BC; --faint:#6B7288;
+  --bg:#0F1522; --surface:#161E30; --line:#25304A; --line-strong:#344166;
+  --navy:#7A93D4; --navy2:#4F6FBF;
+  --gold:#E0B269; --gold-soft:#2A2418;
+  --green:#4FD1A5; --green-soft:#12281F;
+  --amber:#E8B65D; --amber-soft:#2A2214;
+  --blue:#6AA8E0; --blue-soft:#142435;
+  --red:#F0788F; --red-soft:#2A1419;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:'IBM Plex Sans',Arial,sans-serif;font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased;transition:background .3s,color .3s}
+.serif{font-family:'Fraunces',serif}
+.num{font-family:'IBM Plex Mono',Consolas,monospace;font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1}
+header{background:linear-gradient(120deg,var(--navy) 0%,var(--navy2) 100%);color:#fff;padding:0}
+.head{max-width:1500px;margin:0 auto;padding:20px 28px 0;display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px}
+.brand-logo{height:42px;width:auto;display:block;filter:drop-shadow(0 1px 2px rgba(0,0,0,.25))}
+.brand h1{font-family:'Fraunces',serif;font-weight:600;font-size:23px;margin:0;letter-spacing:.2px}
+.brand span{display:block;font-size:11px;color:#B7C0DA;margin-top:4px;font-weight:400}
+nav{display:flex;gap:2px;margin-top:14px;flex-wrap:wrap}
+nav button{border:0;background:transparent;color:#C4CCE3;font:inherit;font-size:13px;font-weight:500;padding:11px 16px;cursor:pointer;border-bottom:2px solid transparent;transition:color .15s}
+nav button:hover{color:#fff}
+nav button.active{color:#fff;border-bottom-color:var(--gold)}
+main{max-width:1500px;margin:0 auto;padding:24px 28px 60px}
+.panel{display:none}
+.panel.active{display:block}
+.title-row{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:16px;flex-wrap:wrap}
+.title-row h2{font-family:'Fraunces',serif;font-weight:600;font-size:21px;margin:0 0 4px}
+.title-row .sub{color:var(--muted);font-size:12.5px}
+.btn{border:1px solid var(--line-strong);border-radius:6px;padding:9px 15px;font:inherit;font-size:12.5px;font-weight:600;cursor:pointer;background:var(--surface);color:var(--navy)}
+.btn:hover{border-color:var(--navy)}
+.btn.primary{background:var(--navy);border-color:var(--navy);color:#fff}
+.btn.primary:hover{background:var(--navy2)}
+.kpi-strip{background:var(--surface);border:1px solid var(--line);border-radius:8px;display:flex;margin-bottom:18px;overflow:hidden}
+.kpi{flex:1;padding:16px 20px;position:relative}
+.kpi + .kpi{border-left:1px solid var(--line)}
+.kpi .label{font-size:11px;color:var(--muted);font-weight:500}
+.kpi .value{font-family:'Fraunces',serif;font-weight:600;font-size:25px;margin-top:6px;color:var(--navy)}
+.kpi .value.accent{color:var(--green)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:18px 20px;margin-bottom:18px}
+.card > b,.card-head{display:block;font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600;margin-bottom:12px}
+.controls{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+label{display:block;color:var(--muted);font-size:11px;font-weight:500;margin-bottom:5px}
+input,select{width:100%;padding:8px 10px;border:1px solid var(--line-strong);border-radius:5px;background:var(--surface);font:inherit;font-size:12.5px;color:var(--ink)}
+input:focus,select:focus{outline:2px solid var(--navy2);outline-offset:0;border-color:var(--navy2)}
+#summary{font-size:13px;color:var(--ink);line-height:1.65;margin:0}
+#summary b{color:var(--navy)}
+.wrap{overflow:auto;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;min-width:1240px;background:var(--surface)}
+th,td{border-bottom:1px solid var(--line);padding:10px 12px;text-align:right;white-space:nowrap;font-size:12px}
+th:first-child,td:first-child,th:nth-child(2),td:nth-child(2){text-align:left}
+th{background:var(--bg);color:var(--muted);text-transform:uppercase;letter-spacing:.05em;font-size:9.5px;font-weight:600;position:sticky;top:0;border-bottom:1px solid var(--line-strong)}
+tbody tr:hover{background:rgba(120,140,200,.06)}
+td.remark{white-space:normal;min-width:280px;line-height:1.5;text-align:left;color:var(--muted);font-size:11.5px}
+.pos{color:var(--green);font-weight:600}
+.neg{color:var(--red);font-weight:600}
+.badge{display:inline-block;padding:4px 10px;border-radius:4px;font-size:10px;font-weight:600;letter-spacing:.02em}
+.aligned{background:var(--green-soft);color:var(--green)}
+.over{background:var(--amber-soft);color:var(--amber)}
+.under{background:var(--blue-soft);color:var(--blue)}
+.mismatch{background:var(--red-soft);color:var(--red)}
+.notice{padding:14px 16px;background:var(--gold-soft);border-left:3px solid var(--gold);border-radius:6px;font-size:12.5px;line-height:1.6;color:#4A3A1E}
+[data-theme="dark"] .notice{color:#E0B269}
+.notice b{color:#3A2D14}
+[data-theme="dark"] .notice b{color:#F0D49E}
+.mini{border:1px solid var(--line-strong);background:var(--surface);color:var(--navy);font:inherit;font-size:11px;font-weight:600;padding:5px 10px;border-radius:4px;cursor:pointer;margin-right:4px}
+.mini:hover{border-color:var(--navy)}
+.mini.danger{color:var(--red);border-color:var(--red-soft);background:var(--red-soft)}
+.mini.danger:hover{border-color:var(--red)}
+.row-actions{white-space:nowrap}
+.calc-controls{grid-template-columns:repeat(6,1fr)}
+.result-layout{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(360px,.9fr);gap:18px;align-items:stretch}
+.result-source-card,.result-detail-card{background:var(--surface);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.result-source-card{display:flex;flex-direction:column;padding:18px 20px;border:0;background:transparent;overflow:visible}
+.result-source-card .source-sheet{flex:1}
+.result-label{font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600;padding:0 0 10px}
+.source-sheet{border:2px solid #1d1d1d;background:#fff;color:#111;font-family:Arial,sans-serif;box-shadow:0 1px 0 rgba(0,0,0,.04)}
+.source-title{background:#C7E1B6;text-align:center;font-weight:700;font-size:18px;padding:7px 8px;border-bottom:2px solid #111}
+.source-effective{background:#FFF900;display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:16px;padding:7px 8px;border-bottom:2px solid #111;flex-wrap:wrap;gap:6px}
+.source-effective .date{color:#E33424}
+.source-main-title{text-align:center;font-weight:700;font-size:22px;padding:8px;border-bottom:2px solid #111}
+.source-row{display:grid;grid-template-columns:1.65fr .65fr;border-bottom:1px solid #777;min-height:34px;align-items:center}
+.source-row .desc{padding:5px 8px;font-size:16px;border-right:1px solid #777}
+.source-row .val{text-align:center;padding:5px 6px;font-size:16px}
+.source-row.header{font-weight:700;font-size:15px}
+.source-row.header .desc,.source-row.header .val{font-size:15px}
+.source-accent{color:#E77D25;font-weight:700}
+.source-link{color:#4A73A7;text-decoration:underline;font-weight:700}
+.source-black{background:#050505;color:#fff;font-weight:700}
+.result-detail-card{border:1px solid var(--line-strong)}
+.result-detail-head{background:linear-gradient(120deg,var(--navy),var(--navy2));color:#fff;text-align:center;font-weight:700;font-size:17px;padding:6px}
+.detail-body{padding:10px 18px 8px}
+.detail-row{display:flex;justify-content:space-between;gap:18px;padding:5px 0;font-size:14px}
+.detail-row .label{color:var(--navy);font-weight:600}
+.detail-row .value{font-family:'IBM Plex Mono',Consolas,monospace;font-weight:600;text-align:right}
+.detail-sep{border-top:2px dotted var(--faint);margin:5px 0}
+.detail-row.orange .value{color:#E77D25}
+.detail-row.green .value{color:var(--green)}
+.detail-row.red .value{color:#E00000}
+[data-theme="dark"] .detail-row.red .value{color:#F0788F}
+.head-right{display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.header-actions{margin-bottom:7px;display:flex;align-items:center;gap:7px;min-height:30px;flex-wrap:wrap}
+.head-btn{border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;border-radius:5px;padding:6px 10px;font:inherit;font-size:11px;font-weight:600;cursor:pointer;white-space:nowrap}
+.head-btn:hover{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.45)}
+.save-status{font-size:10px;color:#9FE8B8;min-width:42px;text-align:left;font-weight:600}
+.search-box{position:relative;margin-bottom:12px}
+.search-box input{padding-left:36px;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2368708A' stroke-width='2'><circle cx='11' cy='11' r='7'/><line x1='21' y1='21' x2='16.65' y2='16.65'/></svg>");background-repeat:no-repeat;background-position:12px center;padding-top:10px;padding-bottom:10px}
+.chart-card{padding:14px 18px}
+.chart-svg{width:100%;height:220px;display:block}
+.recommend{padding:10px 12px;border-radius:5px;font-size:11.5px;line-height:1.5;display:inline-block;max-width:340px}
+.recommend.ok{background:var(--green-soft);color:var(--green)}
+.recommend.warn{background:var(--amber-soft);color:var(--amber)}
+.recommend.info{background:var(--blue-soft);color:var(--blue)}
+.recommend.err{background:var(--red-soft);color:var(--red)}
+.mobile-nav{display:none}
+.theme-toggle{position:fixed;bottom:20px;right:20px;width:48px;height:48px;border-radius:50%;background:var(--navy);color:#fff;border:0;cursor:pointer;font-size:20px;box-shadow:0 4px 12px rgba(0,0,0,.2);z-index:50}
+.theme-toggle:hover{transform:scale(1.05)}
+footer{text-align:center;color:var(--faint);font-size:11px;padding:26px 0 10px}
+@media(max-width:1000px){
+  .result-layout{grid-template-columns:1fr}
+  .calc-controls{grid-template-columns:repeat(3,1fr)}
+  .controls{grid-template-columns:repeat(3,1fr)}
+  .kpi-strip{flex-wrap:wrap}
+  .kpi{flex:1 1 50%;border-bottom:1px solid var(--line)}
+}
+@media(max-width:600px){
+  .head{padding:14px 16px 0}
+  main{padding:16px 14px 90px}
+  .controls,.calc-controls{grid-template-columns:1fr 1fr}
+  .head-right{width:100%;align-items:flex-start}
+  .header-actions{flex-wrap:wrap;width:100%}
+  .head-btn{font-size:10px;padding:5px 8px}
+  .brand h1{font-size:18px}
+  .brand span{font-size:10px}
+  nav{display:none}
+  .mobile-nav{display:flex;position:fixed;bottom:0;left:0;right:0;background:var(--surface);border-top:1px solid var(--line);z-index:40;box-shadow:0 -2px 8px rgba(0,0,0,.08)}
+  .mobile-nav button{flex:1;border:0;background:transparent;color:var(--muted);font:inherit;font-size:10px;font-weight:600;padding:8px 4px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px}
+  .mobile-nav button.active{color:var(--navy)}
+  .mobile-nav button .ico{font-size:18px}
+  .theme-toggle{bottom:80px}
+  .source-effective{font-size:12px}
+  .source-main-title{font-size:16px}
+  .source-row .desc,.source-row .val{font-size:12px}
+  .detail-row{font-size:12.5px}
+  .kpi .value{font-size:20px}
+}
+@media print{
+  header,.title-row .btn,.header-actions,footer,.row-actions,.mobile-nav,.theme-toggle,.search-box{display:none!important}
+  body{background:#fff}
+  main{padding:0!important;max-width:none!important}
+  .panel{display:none!important}
+  .panel.active{display:block!important}
+  .card,.kpi-strip,.result-source-card,.result-detail-card{break-inside:avoid;box-shadow:none}
+  .result-layout{grid-template-columns:1fr 1fr!important;gap:12px}
+}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+</head>
+<body>
+
+<header>
+  <div class="head">
+    <div class="brand">
+      <div style="width:42px;height:42px;background:#fff;border-radius:8px;display:flex;align-items:center;justify-content:center;font-family:'Fraunces',serif;font-weight:700;font-size:22px;color:#16244A">B</div>
+      <div>
+        <h1>Bridgeline Global Logistics</h1>
+        <span>Freight Rate Control · HSD-linked formula tracker v2.0</span>
+      </div>
+    </div>
+    <div class="head-right">
+      <nav id="desktopNav">
+        <button class="active" onclick="tab('audit',this)">Date-wise Audit</button>
+        <button onclick="tab('freight',this)">Freight History</button>
+        <button onclick="tab('hsd',this)">HSD History</button>
+        <button onclick="tab('calc',this)">Calculator</button>
+      </nav>
+      <div class="header-actions">
+        <button class="head-btn" onclick="saveDashboard()" title="Save current entry to all tables (Calculator tab only)">💾 Save</button>
+        <label class="head-btn" style="cursor:pointer">📂 Load<input type="file" id="loadInput" accept="application/json" style="display:none" onchange="loadFromFile(event)"></label>
+        <button class="head-btn" onclick="exportExcel()">📊 Excel</button>
+        <button class="head-btn" onclick="exportCSV()">📄 CSV</button>
+        <button class="head-btn" onclick="printPDF()">🖨️ Print</button>
+        <button class="head-btn" onclick="clearAllData()" title="Delete all saved data">🗑️ Clear</button>
+        <span id="saveStatus" class="save-status" aria-live="polite"></span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+<section id="audit" class="panel active">
+  <div class="title-row">
+    <div>
+      <h2>Freight formula audit</h2>
+      <div class="sub">Formula: HSD % change × Impact % = Expected freight % change</div>
+    </div>
+    <button class="btn" onclick="resetAll()">Reset filters</button>
+  </div>
+
+  <div class="kpi-strip">
+    <div class="kpi"><div class="label">Latest freight</div><div class="value" id="latest">Rs 3,623</div></div>
+    <div class="kpi"><div class="label">Latest HSD</div><div class="value" id="latestHsd">Rs 381.77</div></div>
+    <div class="kpi"><div class="label">Audit rows</div><div class="value" id="count">0</div></div>
+    <div class="kpi"><div class="label">Aligned to formula</div><div class="value accent" id="aligned">0</div></div>
+  </div>
+
+  <div class="card">
+    <b>Filters</b>
+    <div class="controls">
+      <div><label>From date</label><input id="from" type="date" value="2026-06-27"></div>
+      <div><label>To date</label><input id="to" type="date" value="2026-09-09"></div>
+      <div><label>Month</label>
+        <select id="month">
+          <option value="all">All</option><option value="06">June</option><option value="07">July</option><option value="08">August</option><option value="09">September</option>
+        </select>
+      </div>
+      <div><label>Status</label>
+        <select id="status">
+          <option>All</option><option>Aligned</option><option>Over Adjusted</option><option>Under Adjusted</option><option>Direction Mismatch</option><option>Basis Pending</option>
+        </select>
+      </div>
+      <div><label>Fuel movement</label>
+        <select id="fuel"><option>All</option><option>Positive</option><option>Negative</option></select>
+      </div>
+      <div><label>Formula impact %</label><input id="impact" type="number" value="50" min="0" max="100"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <b>Search</b>
+    <div class="search-box">
+      <input id="searchInput" type="text" placeholder="Search by date, basis or note...">
+    </div>
+  </div>
+
+  <div class="card">
+    <b>Management summary</b>
+    <p id="summary"></p>
+  </div>
+
+  <div class="card chart-card">
+    <b>Trend — HSD % vs Freight % (last 10 revisions)</b>
+    <svg class="chart-svg" id="trendChart" viewBox="0 0 800 220" preserveAspectRatio="none"></svg>
+  </div>
+
+  <div class="card">
+    <b>Date-wise formula audit</b>
+    <div class="wrap"><table><thead><tr>
+      <th>Freight Date</th><th>HSD Basis</th><th>Old HSD</th><th>Current HSD</th><th>HSD Diff.</th><th>HSD %</th><th>Old Freight</th><th>Impact %</th><th>Expected Inc/Dec</th><th>Expected New Freight</th><th>Actual Freight</th><th>Actual Inc/Dec</th><th>Actual %</th><th>Variance pp</th><th>Status</th><th>Recommendation</th><th>Actions</th>
+    </tr></thead><tbody id="auditRows"></tbody></table></div>
+  </div>
+
+  <div class="notice">
+    <b>Note —</b> Rs 3,623 is the latest actual freight rate. Its HSD revision-basis date is pending, so it is marked <b>Basis Pending</b>. Fill it via Calculator tab and click Save.
+  </div>
+</section>
+
+<section id="freight" class="panel">
+  <div class="title-row">
+    <div><h2>Freight rate history</h2><div class="sub">Date-wise actual rate history + saved calculator entries</div></div>
+  </div>
+  <div class="card" style="padding:0">
+    <div class="wrap" style="border:0;border-radius:8px"><table><thead><tr>
+      <th>Effective Date</th><th>Old Freight</th><th>New Freight</th><th>Change Rs</th><th>Change %</th><th style="text-align:left">Source / Note</th>
+    </tr></thead><tbody id="freightRows"></tbody></table></div>
+  </div>
+</section>
+
+<section id="hsd" class="panel">
+  <div class="title-row">
+    <div><h2>HSD rate history</h2><div class="sub">Date-wise HSD values + saved calculator entries</div></div>
+  </div>
+  <div class="card" style="padding:0">
+    <div class="wrap" style="border:0;border-radius:8px"><table><thead><tr>
+      <th>Start</th><th>End</th><th>Old HSD</th><th>Current HSD</th><th>Difference</th><th>Change %</th><th style="text-align:left">Data Flag</th>
+    </tr></thead><tbody id="hsdRows"></tbody></table></div>
+  </div>
+</section>
+
+<section id="calc" class="panel">
+  <div class="title-row">
+    <div><h2>HSD → freight calculator</h2><div class="sub">Exact formula — click Save to send this entry to all three tables</div></div>
+  </div>
+
+  <div class="card">
+    <div class="controls calc-controls">
+      <div><label>Old HSD date</label><input id="cOldDate" type="date" onchange="syncOldHsd()"></div>
+      <div><label>Old HSD (auto)</label><input id="cOld" type="number" step=".01" placeholder="auto-fills"></div>
+      <div><label>Current HSD date</label><input id="cNewDate" type="date"></div>
+      <div><label>Current HSD</label><input id="cNew" type="number" step=".01" placeholder="type manually"></div>
+      <div><label>Freight effective from</label><input id="cEffectiveDate" type="date"></div>
+      <div><label>Old freight</label><input id="cFreight" type="number" step="1" placeholder="type manually"></div>
+      <div><label>Impact %</label><input id="cImpact" type="number" value="50"></div>
+      <div><label>Actual freight</label><input id="cActual" type="number" step="1" placeholder="type manually"></div>
+      <div style="display:flex;align-items:end;gap:8px">
+        <button class="btn primary" style="width:100%" onclick="calculate()">Calculate</button>
+      </div>
+      <div style="display:flex;align-items:end">
+        <button class="btn" style="width:100%" onclick="saveDashboard()">Save this entry</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="kpi-strip">
+    <div class="kpi"><div class="label">HSD difference</div><div class="value" id="rDiff">—</div></div>
+    <div class="kpi"><div class="label">HSD change %</div><div class="value" id="rPct">—</div></div>
+    <div class="kpi"><div class="label">Impact %</div><div class="value" id="rImpact">—</div></div>
+    <div class="kpi"><div class="label">Expected freight</div><div class="value accent" id="rExpected">—</div></div>
+  </div>
+
+  <div class="result-layout">
+    <div class="result-source-card">
+      <div class="result-label">Result</div>
+      <div id="calcSourceResult"></div>
+    </div>
+    <div class="result-detail-card">
+      <div class="result-detail-head">Result</div>
+      <div id="calcResult"></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<button class="theme-toggle" onclick="toggleTheme()" title="Toggle dark mode" id="themeBtn">🌙</button>
+
+<div class="mobile-nav">
+  <button class="active" onclick="tab('audit',this)"><span class="ico">📋</span>Audit</button>
+  <button onclick="tab('freight',this)"><span class="ico">🚚</span>Freight</button>
+  <button onclick="tab('hsd',this)"><span class="ico">⛽</span>HSD</button>
+  <button onclick="tab('calc',this)"><span class="ico">🧮</span>Calc</button>
+</div>
+
+<footer>Bridgeline Global Logistics · Freight Rate Control v2.0 · Data auto-saved locally</footer>
+
+<script>
+/* =========================================================
+   DATA
+   ========================================================= */
+const defaultFreight=[
+{date:"2026-06-12",old:null,newRate:3421,note:"Management supplied rate; previous basis not included."},
+{date:"2026-07-19",old:3421,newRate:3568,note:"Management supplied rate history."},
+{date:"2026-07-25",old:3568,newRate:3673,note:"Management supplied rate history."},
+{date:"2026-08-03",old:3673,newRate:3734,note:"Management supplied rate history; official example basis is HSD 24-Jul → 01-Aug."},
+{date:"2026-08-17",old:3734,newRate:3674,note:"Management supplied rate history."},
+{date:"2026-08-23",old:3674,newRate:3564,note:"Management supplied rate history; source wording was '23-Aug-26 to Today'."},
+{date:"2026-09-09",old:3564,newRate:3623,note:"Latest management supplied rate; exact HSD revision basis pending."}
+];
+const defaultHsd=[
+["2026-06-27","2026-07-03",311.47,311.47,0,0,""],
+["2026-07-04","2026-07-10",311.47,309.50,-1.97,-0.6,""],
+["2026-07-11","2026-07-17",309.50,323.30,13.80,4.5,""],
+["2026-07-18","2026-07-21",323.30,354.35,31.05,9.6,""],
+["2026-07-22","2026-07-22",354.35,367.21,12.86,3.6,""],
+["2026-07-23","2026-07-23",367.21,375.04,7.83,2.1,"Duplicate source entry"],
+["2026-07-24","2026-07-24",375.04,378.66,3.62,1.0,""],
+["2026-07-25","2026-07-27",378.66,383.46,4.80,1.3,""],
+["2026-07-28","2026-07-28",383.46,386.83,3.37,0.9,""],
+["2026-07-29","2026-07-29",386.83,388.38,1.55,0.4,""],
+["2026-07-30","2026-07-30",388.38,390.62,2.24,0.6,""],
+["2026-07-31","2026-07-31",390.62,393.04,2.42,0.6,""],
+["2026-08-01","2026-08-03",393.04,392.38,-0.66,-0.2,""],
+["2026-08-04","2026-08-04",392.38,389.93,-2.45,-0.6,""],
+["2026-08-05","2026-08-05",389.93,385.86,-4.07,-1.0,""],
+["2026-08-06","2026-08-06",385.86,383.86,-2.00,-0.5,""],
+["2026-08-07","2026-08-07",383.86,382.36,-1.50,-0.4,""],
+["2026-08-08","2026-08-11",382.36,380.86,-1.50,-0.4,""],
+["2026-08-12","2026-08-12",380.86,382.25,1.39,0.4,""],
+["2026-08-13","2026-08-01",382.25,382.79,0.54,0.1,"Invalid End Date in source"],
+["2026-08-14","2026-08-17",382.79,383.95,1.16,0.3,""],
+["2026-08-18","2026-08-18",383.95,390.42,6.47,1.7,""],
+["2026-08-19","2026-08-19",390.42,395.69,5.27,1.3,""],
+["2026-08-20","2026-08-20",395.69,363.09,-32.60,-8.2,""],
+["2026-08-21","2026-08-21",363.09,364.70,1.61,0.4,""],
+["2026-08-22","2026-08-24",364.70,368.29,3.59,1.0,""],
+["2026-08-25","2026-08-25",368.29,370.69,2.40,0.7,""],
+["2026-08-26","2026-08-27",370.69,371.08,0.39,0.1,""],
+["2026-08-28","2026-08-28",371.08,371.61,0.53,0.1,""],
+["2026-08-29","2026-08-31",371.61,371.44,-0.17,0.0,""],
+["2026-09-01","2026-09-01",371.44,370.41,-1.03,-0.3,""],
+["2026-09-02","2026-09-02",370.41,370.92,0.51,0.1,""],
+["2026-09-03","2026-09-03",370.92,372.03,1.11,0.3,""],
+["2026-09-04","2026-09-04",372.03,374.41,2.38,0.6,""],
+["2026-09-05","2026-09-07",374.41,378.05,3.64,1.0,""],
+["2026-09-08","2026-09-08",378.05,381.77,3.72,1.0,""]
+];
+const defaultBasis={
+"2026-07-19":[323.30,354.35,9.6,"18-Jul → 21-Jul"],
+"2026-07-25":[354.35,378.66,6.86,"22-Jul → 24-Jul"],
+"2026-08-03":[378.66,392.38,3.62,"24-Jul → 01-Aug"],
+"2026-08-17":[392.38,383.95,-2.15,"01-Aug → 17-Aug"],
+"2026-08-23":[383.95,368.29,-4.08,"17-Aug → 24-Aug"]
+};
+
+/* =========================================================
+   PERSISTENCE
+   ========================================================= */
+const STORAGE_KEY='bgl_freight_v2';
+let freight=[],hsd=[],basis={};
+
+function loadStorage(){
+  try{
+    const raw=localStorage.getItem(STORAGE_KEY);
+    if(raw){
+      const d=JSON.parse(raw);
+      freight=Array.isArray(d.freight)?d.freight:[...defaultFreight];
+      hsd=Array.isArray(d.hsd)?d.hsd:[...defaultHsd];
+      basis=d.basis&&typeof d.basis==='object'?{...d.basis}:{...defaultBasis};
+      return true;
+    }
+  }catch(e){console.warn('Storage read failed',e);}
+  freight=[...defaultFreight];
+  hsd=[...defaultHsd];
+  basis={...defaultBasis};
+  return false;
+}
+function persist(){
+  try{
+    localStorage.setItem(STORAGE_KEY,JSON.stringify({freight,hsd,basis}));
+    return true;
+  }catch(e){console.warn('Storage write failed',e);return false;}
+}
+
+/* =========================================================
+   HELPERS
+   ========================================================= */
+function money(x){return "Rs "+Number(x).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})}
+function pc(x){return (x>=0?"+":"")+Number(x).toFixed(2)+"%"}
+function status(actual,expected){
+  if(Math.abs(actual-expected)<=.50)return "Aligned";
+  if(Math.sign(actual)!==Math.sign(expected)&&Math.abs(actual)>.01&&Math.abs(expected)>.01)return "Direction Mismatch";
+  return Math.abs(actual)>Math.abs(expected)?"Over Adjusted":"Under Adjusted";
+}
+function recommendation(r){
+  if(r.status==="Basis Pending")return {cls:"info",text:"Enter the actual HSD revision basis before judging compliance."};
+  const diff=r.actual-r.er;
+  if(r.status==="Aligned")return {cls:"ok",text:`Freight is aligned with the formula. No action needed.`};
+  if(r.status==="Over Adjusted"){
+    return {cls:"warn",text:`Freight was increased by Rs ${Math.abs(diff).toFixed(0)} MORE than formula. Consider revising downward by ~Rs ${Math.abs(diff).toFixed(0)} to align with the HSD-linked formula.`};
+  }
+  if(r.status==="Under Adjusted"){
+    return {cls:"warn",text:`Freight increased by Rs ${Math.abs(diff).toFixed(0)} LESS than formula. Consider revising upward by ~Rs ${Math.abs(diff).toFixed(0)} to align with the HSD-linked formula.`};
+  }
+  return {cls:"err",text:`Fuel moved ${r.hp>=0?"UP":"DOWN"} but freight moved opposite. Verify HSD basis and rate revision — direction mismatch.`};
+}
+function getBasisFor(f){
+  if(f.calcBasis)return [f.calcBasis.oldH,f.calcBasis.newH,f.calcBasis.pct,f.calcBasis.label];
+  return basis[f.date];
+}
+
+/* =========================================================
+   AUDIT
+   ========================================================= */
+function computeAuditRows(){
+  let from=document.getElementById("from").value,
+      to=document.getElementById("to").value,
+      month=document.getElementById("month").value,
+      st=document.getElementById("status").value,
+      fu=document.getElementById("fuel").value,
+      search=(document.getElementById("searchInput").value||"").toLowerCase().trim(),
+      impact=(+document.getElementById("impact").value||50)/100;
+
+  let rows=freight.map((f,i)=>({f,i})).filter(({f})=>f.date>=from&&f.date<=to).map(({f,i})=>{
+    let b=getBasisFor(f);
+    if(!b)return {...f,status:"Basis Pending",idx:i};
+    let hp=b[2],ep=hp*impact,er=f.old*ep/100,actual=f.newRate-f.old,ap=f.old?actual/f.old*100:0;
+    return {...f,oldH:b[0],newH:b[1],hDiff:b[1]-b[0],hp,ep,er,expected:f.old+er,actual,ap,variance:ap-ep,status:status(ap,ep),basis:b,idx:i};
+  });
+  if(month!="all")rows=rows.filter(r=>r.date.slice(5,7)==month);
+  if(st!="All")rows=rows.filter(r=>r.status==st);
+  if(fu!="All")rows=rows.filter(r=>r.hp!==undefined&&(fu=="Positive"?r.hp>=0:r.hp<0));
+  if(search){
+    rows=rows.filter(r=>
+      (r.date||"").toLowerCase().includes(search) ||
+      (r.note||"").toLowerCase().includes(search) ||
+      (r.basis&&r.basis[3]?r.basis[3].toLowerCase().includes(search):false)
+    );
+  }
+  rows.sort((a,b)=>a.date.localeCompare(b.date));
+  return rows;
+}
+
+function render(){
+  let rows=computeAuditRows();
+  document.getElementById("auditRows").innerHTML=rows.map(r=>{
+    const actions=`<td class="row-actions"><button class="mini" onclick="editAuditRow(${r.idx})">Edit</button><button class="mini danger" onclick="deleteAuditRow(${r.idx})">Delete</button></td>`;
+    if(r.status=="Basis Pending"){
+      const rec=recommendation(r);
+      return `<tr><td>${r.date}</td><td>Pending</td><td colspan="11" style="text-align:left">Actual freight ${money(r.newRate)} · ${r.note}</td><td>—</td><td><span class="badge under">Basis Pending</span></td><td class="remark"><span class="recommend ${rec.cls}">${rec.text}</span></td>${actions}</tr>`;
+    }
+    const rec=recommendation(r);
+    return `<tr><td>${r.date}</td><td>${r.basis[3]}</td><td class="num">${r.oldH.toFixed(2)}</td><td class="num">${r.newH.toFixed(2)}</td><td class="num ${r.hDiff>=0?"pos":"neg"}">${r.hDiff>=0?"+":""}${r.hDiff.toFixed(2)}</td><td class="num ${r.hp>=0?"pos":"neg"}">${pc(r.hp)}</td><td class="num">${money(r.old)}</td><td class="num">${pc(r.ep)}</td><td class="num">${money(r.er)}</td><td class="num">${money(r.expected)}</td><td class="num">${money(r.newRate)}</td><td class="num">${money(r.actual)}</td><td class="num">${pc(r.ap)}</td><td class="num ${r.variance>=0?"pos":"neg"}">${pc(r.variance)}</td><td><span class="badge ${r.status=="Aligned"?"aligned":r.status=="Over Adjusted"?"over":r.status=="Under Adjusted"?"under":"mismatch"}">${r.status}</span></td><td class="remark"><span class="recommend ${rec.cls}">${rec.text}</span></td>${actions}</tr>`;
+  }).join("");
+
+  let from=document.getElementById("from").value,to=document.getElementById("to").value,impact=(+document.getElementById("impact").value||50)/100;
+  let all=freight.filter(f=>f.date>=from&&f.date<=to).map(f=>getBasisFor(f)?({...f}):({...f,status:"Basis Pending"}));
+  document.getElementById("count").textContent=all.length;
+  document.getElementById("aligned").textContent=all.filter(f=>getBasisFor(f)&&status((f.newRate-f.old)/f.old*100,getBasisFor(f)[2]*impact)=="Aligned").length;
+  let lastF=[...freight].sort((a,b)=>a.date.localeCompare(b.date)).slice(-1)[0];
+  const pending=all.filter(f=>!getBasisFor(f)).length;
+  const auditable=all.length-pending;
+  document.getElementById("summary").innerHTML=`Selected period: <b>${all.length}</b> rates · auditable: <b>${auditable}</b> · pending basis: <b>${pending}</b> · latest actual: <b>${lastF?money(lastF.newRate):"—"}/ton</b>.`;
+  renderTrend();
+}
+
+/* =========================================================
+   TREND CHART (SVG)
+   ========================================================= */
+function renderTrend(){
+  const svg=document.getElementById("trendChart");
+  if(!svg)return;
+  const impact=(+document.getElementById("impact").value||50)/100;
+  const rows=freight.map(f=>{
+    const b=getBasisFor(f);
+    if(!b||!f.old)return null;
+    return {date:f.date,hsd:b[2],freight:(f.newRate-f.old)/f.old*100};
+  }).filter(Boolean).slice(-10);
+
+  if(rows.length<2){
+    svg.innerHTML=`<text x="400" y="110" text-anchor="middle" fill="var(--faint)" font-size="13">Not enough data to plot trend</text>`;
+    return;
+  }
+  const W=800,H=220,pad=30;
+  const xs=(i)=>pad+i*(W-2*pad)/(rows.length-1);
+  const allVals=rows.flatMap(r=>[r.hsd,r.freight]);
+  const min=Math.min(...allVals,0),max=Math.max(...allVals,0);
+  const range=max-min||1;
+  const ys=(v)=>H-pad-((v-min)/range)*(H-2*pad);
+
+  const hsdPath=rows.map((r,i)=>`${i?"L":"M"}${xs(i)},${ys(r.hsd)}`).join(" ");
+  const frPath=rows.map((r,i)=>`${i?"L":"M"}${xs(i)},${ys(r.freight)}`).join(" ");
+  const zeroY=ys(0);
+  const gridLines=[0,.25,.5,.75,1].map(p=>{
+    const y=pad+p*(H-2*pad);
+    return `<line x1="${pad}" y1="${y}" x2="${W-pad}" y2="${y}" stroke="var(--line)" stroke-width="1"/>`;
+  }).join("");
+  const labels=rows.map((r,i)=>`<text x="${xs(i)}" y="${H-6}" text-anchor="middle" fill="var(--faint)" font-size="10">${r.date.slice(5)}</text>`).join("");
+
+  svg.innerHTML=`
+    ${gridLines}
+    <line x1="${pad}" y1="${zeroY}" x2="${W-pad}" y2="${zeroY}" stroke="var(--line-strong)" stroke-dasharray="4 4"/>
+    <path d="${hsdPath}" fill="none" stroke="#A9762F" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="${frPath}" fill="none" stroke="#2C5F91" stroke-width="2.5" stroke-linejoin="round"/>
+    ${rows.map((r,i)=>`<circle cx="${xs(i)}" cy="${ys(r.hsd)}" r="3.5" fill="#A9762F"/><circle cx="${xs(i)}" cy="${ys(r.freight)}" r="3.5" fill="#2C5F91"/>`).join("")}
+    ${labels}
+    <g transform="translate(${W-260},14)">
+      <rect x="0" y="0" width="12" height="12" fill="#A9762F"/>
+      <text x="18" y="10" fill="var(--ink)" font-size="11">HSD %</text>
+      <rect x="80" y="0" width="12" height="12" fill="#2C5F91"/>
+      <text x="98" y="10" fill="var(--ink)" font-size="11">Freight %</text>
+    </g>`;
+}
+
+/* =========================================================
+   FREIGHT + HSD TABLES
+   ========================================================= */
+function renderFreight(){
+  document.getElementById("freightRows").innerHTML=[...freight].sort((a,b)=>a.date.localeCompare(b.date)).map(f=>`<tr><td>${f.date}</td><td class="num">${f.old?money(f.old):"—"}</td><td class="num">${money(f.newRate)}</td><td class="num ${f.old&&f.newRate-f.old>=0?"pos":"neg"}">${f.old?money(f.newRate-f.old):"—"}</td><td class="num">${f.old?pc((f.newRate-f.old)/f.old*100):"—"}</td><td style="text-align:left;color:var(--muted)">${f.note}</td></tr>`).join("");
+}
+function renderHsd(){
+  document.getElementById("hsdRows").innerHTML=[...hsd].sort((a,b)=>a[0].localeCompare(b[0])).map(x=>`<tr><td>${x[0]}</td><td>${x[1]}</td><td class="num">${Number(x[2]).toFixed(2)}</td><td class="num">${Number(x[3]).toFixed(2)}</td><td class="num ${x[4]>=0?"pos":"neg"}">${x[4]>=0?"+":""}${Number(x[4]).toFixed(2)}</td><td class="num ${x[4]>=0?"pos":"neg"}">${pc(x[5])}</td><td style="text-align:left;color:var(--muted)">${x[6]||"OK"}</td></tr>`).join("");
+}
+function updateKPIHeaders(){
+  let lastF=[...freight].sort((a,b)=>a.date.localeCompare(b.date)).slice(-1)[0];
+  document.getElementById("latest").textContent=lastF?money(lastF.newRate):"—";
+  let lastH=[...hsd].sort((a,b)=>a[1].localeCompare(b[1])).slice(-1)[0];
+  document.getElementById("latestHsd").textContent=lastH?money(lastH[3]):"—";
+}
+
+/* =========================================================
+   CALCULATOR
+   ========================================================= */
+function fmtDate(iso){
+  if(!iso)return "—";
+  const d=new Date(iso+"T00:00:00");
+  const months=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  return String(d.getDate()).padStart(2,"0")+"-"+months[d.getMonth()]+"-"+String(d.getFullYear()).slice(-2);
+}
+function lookupHsd(date){
+  if(!date)return null;
+  for(const x of hsd){
+    if(x[0]===date)return x[2];
+    if(x[1]===date)return x[3];
+  }
+  return null;
+}
+function syncOldHsd(){
+  const od=document.getElementById("cOldDate").value;
+  const ov=lookupHsd(od);
+  if(ov!==null)document.getElementById("cOld").value=Number(ov).toFixed(2);
+  calculate();
+}
+function shortToIso(s){
+  const m=String(s||"").match(/(\d{1,2})-([A-Za-z]{3})(?:-(\d{2,4}))?/);
+  if(!m)return "";
+  const months={Jan:"01",Feb:"02",Mar:"03",Apr:"04",May:"05",Jun:"06",Jul:"07",Aug:"08",Sep:"09",Oct:"10",Nov:"11",Dec:"12"};
+  let yr=m[3]?(m[3].length===2?"20"+m[3]:m[3]):"2026";
+  return yr+"-"+(months[m[2]]||"01")+"-"+m[1].padStart(2,"0");
+}
+function calculate(){
+  let o=+document.getElementById("cOld").value,n=+document.getElementById("cNew").value,f=+document.getElementById("cFreight").value,i=(+document.getElementById("cImpact").value||50)/100,a=+document.getElementById("cActual").value;
+  if(!o||!n||!f){
+    document.getElementById("rDiff").textContent="—";
+    document.getElementById("rPct").textContent="—";
+    document.getElementById("rImpact").textContent="—";
+    document.getElementById("rExpected").textContent="—";
+    document.getElementById("calcSourceResult").innerHTML=`<div class="source-sheet" style="padding:26px;text-align:center;color:#888;border-style:dashed">Fill Old HSD, Current HSD and Old Freight above, then click Calculate.</div>`;
+    document.getElementById("calcResult").innerHTML=`<div class="detail-body" style="color:#888;text-align:center;padding:22px">No calculation yet.</div>`;
+    return;
+  }
+  let oldDate=document.getElementById("cOldDate").value;
+  let newDate=document.getElementById("cNewDate").value;
+  let effectiveDate=fmtDate(document.getElementById("cEffectiveDate").value);
+  let d=n-o,p=o?d/o*100:0,imp=p*i,er=f*imp/100,en=f+er,diff=a-en;
+  let freightIncRounded=Math.round(er);
+  let newRetail=Math.round(f+freightIncRounded);
+
+  document.getElementById("rDiff").textContent=(d>=0?"+":"")+d.toFixed(2);
+  document.getElementById("rPct").textContent=pc(p);
+  document.getElementById("rImpact").textContent=pc(imp);
+  document.getElementById("rExpected").textContent=money(en);
+
+  document.getElementById("calcSourceResult").innerHTML=`
+    <div class="source-sheet">
+      <div class="source-title">BGL Freight impact</div>
+      <div class="source-effective"><span>New FREIGHT EFFECTIVE FROM</span><span class="date">${effectiveDate}</span></div>
+      <div class="source-main-title">Diesel Price impact on Freight</div>
+      <div class="source-row header"><div class="desc">Description</div><div class="val">Value</div></div>
+      <div class="source-row"><div class="desc">Old Diesel Price&nbsp; <span class="source-link">${fmtDate(oldDate)}&nbsp; PKR/LTR</span></div><div class="val">${o.toFixed(2)}</div></div>
+      <div class="source-row"><div class="desc">Diesel Increase (PKR/Ltr)</div><div class="val">${d.toFixed(2)}</div></div>
+      <div class="source-row"><div class="desc">New Diesel Price&nbsp; <span class="source-link">${fmtDate(newDate)}&nbsp; PKR /LTR</span></div><div class="val">${n.toFixed(2)}</div></div>
+      <div class="source-row"><div class="desc">% Increase in Diesel Price</div><div class="val source-accent">${p.toFixed(2)}%</div></div>
+      <div class="source-row"><div class="desc">Impact Transferred <span class="source-link">(${Math.round(i*100)}%)</span></div><div class="val source-accent">${Math.round(imp)}%</div></div>
+      <div class="source-row"><div class="desc">Old Rates <span style="font-size:12px">(before change in fuel price)</span></div><div class="val">${Math.round(f)}</div></div>
+      <div class="source-row"><div class="desc">Freight Increase <span class="source-accent">(${Math.round(imp)}%)</span></div><div class="val">${freightIncRounded}</div></div>
+      <div class="source-row source-black"><div class="desc">New Retail Freight</div><div class="val">${Math.round(newRetail)}</div></div>
+      <div class="source-row source-black" style="border-bottom:0"><div class="desc">MLCF Announcement rate</div><div class="val">${Math.round(a)}</div></div>
+    </div>`;
+
+  document.getElementById("calcResult").innerHTML=`
+    <div class="detail-body">
+      <div class="detail-row"><span class="label">Old HSD:</span><span class="value">${money(o)}</span></div>
+      <div class="detail-row"><span class="label">Current HSD:</span><span class="value">${money(n)}</span></div>
+      <div class="detail-row green"><span class="label">HSD Difference:</span><span class="value">${money(d)}</span></div>
+      <div class="detail-sep"></div>
+      <div class="detail-row orange"><span class="label">HSD Change:</span><span class="value">${pc(p)}</span></div>
+      <div class="detail-row orange"><span class="label">Impact %:</span><span class="value">${pc(imp)}</span></div>
+      <div class="detail-sep"></div>
+      <div class="detail-row green"><span class="label">Expected Freight INC/DEC:</span><span class="value">${money(er)}</span></div>
+      <div class="detail-row green"><span class="label">Expected New Freight:</span><span class="value">${money(en)}</span></div>
+      <div class="detail-sep"></div>
+      <div class="detail-row"><span class="label">Actual Freight:</span><span class="value">${money(a)}</span></div>
+      <div class="detail-sep"></div>
+      <div class="detail-row red"><span class="label">Actual vs Expected Difference:</span><span class="value">${money(diff)}</span></div>
+    </div>`;
+}
+
+/* =========================================================
+   SAVE / LOAD / EXPORT
+   ========================================================= */
+function setSaveStatus(msg){const s=document.getElementById("saveStatus");if(s){s.textContent=msg;setTimeout(()=>{s.textContent=""},3200)}}
+
+function saveCalculatorToData(){
+  const effectiveDate=document.getElementById("cEffectiveDate").value;
+  const oldDate=document.getElementById("cOldDate").value;
+  const newDate=document.getElementById("cNewDate").value;
+  const oldH=+document.getElementById("cOld").value;
+  const newH=+document.getElementById("cNew").value;
+  const oldFreight=+document.getElementById("cFreight").value;
+  const actualFreight=+document.getElementById("cActual").value;
+  const impact=+document.getElementById("cImpact").value||50;
+
+  if(!effectiveDate||!oldDate||!newDate||!Number.isFinite(oldH)||!Number.isFinite(newH)||!Number.isFinite(oldFreight)||!Number.isFinite(actualFreight)){
+    throw new Error("Please fill Old HSD date, Current HSD date, Freight effective date, Old freight and Actual freight before saving.");
+  }
+  const label=`${fmtDate(oldDate)} → ${fmtDate(newDate)}`;
+  const note=`Saved from Calculator · HSD ${label} · ${impact}% impact`;
+  const diff=+(newH-oldH).toFixed(2);
+  const pctv=oldH?+(diff/oldH*100).toFixed(2):0;
+
+  freight.push({date:effectiveDate,old:oldFreight,newRate:actualFreight,note,calcBasis:{oldH,newH,pct:pctv,label}});
+  hsd.push([oldDate,newDate,oldH,newH,diff,pctv,"From Calculator"]);
+
+  persist();
+  render();renderFreight();renderHsd();updateKPIHeaders();
+}
+
+function downloadBlob(content,filename,type){
+  const blob=new Blob([content],{type});
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);a.download=filename;
+  document.body.appendChild(a);a.click();a.remove();
+  URL.revokeObjectURL(a.href);
+}
+function saveDashboard(){
+  const active=document.querySelector(".panel.active")?.id;
+  try{
+    if(active==="calc"){
+      saveCalculatorToData();
+      setSaveStatus("Saved ✓");
+    }else{
+      persist();
+      downloadBlob(JSON.stringify({freight,hsd,basis},null,2),"bgl-freight-backup.json","application/json");
+      setSaveStatus("Backup downloaded ✓");
+    }
+  }catch(e){
+    console.error(e);
+    setSaveStatus("Save failed");
+    alert("Could not save: "+(e.message||"please try again."));
+  }
+}
+function loadFromFile(e){
+  const file=e.target.files[0];if(!file)return;
+  const reader=new FileReader();
+  reader.onload=()=>{
+    try{
+      const data=JSON.parse(reader.result);
+      if(Array.isArray(data.freight)){freight.length=0;freight.push(...data.freight);}
+      if(Array.isArray(data.hsd)){hsd.length=0;hsd.push(...data.hsd);}
+      if(data.basis&&typeof data.basis==="object"){Object.keys(basis).forEach(k=>delete basis[k]);Object.assign(basis,data.basis);}
+      persist();
+      render();renderFreight();renderHsd();calculate();updateKPIHeaders();
+      setSaveStatus("Loaded ✓");
+    }catch(err){alert("Could not read this file — invalid backup.");}
+  };
+  reader.readAsText(file);
+  e.target.value="";
+}
+function exportCSV(){
+  calculate();
+  const rows=[];
+  rows.push(["Date-wise Freight Audit"]);
+  rows.push(["Freight Date","HSD Basis","Old HSD","Current HSD","HSD Diff","HSD %","Old Freight","Expected %","Expected Inc/Dec","Expected New Freight","Actual Freight","Actual %","Variance pp","Status","Recommendation"]);
+  const impact=(+document.getElementById("impact").value||50)/100;
+  [...freight].sort((a,b)=>a.date.localeCompare(b.date)).forEach(f=>{
+    const b=getBasisFor(f);
+    if(!b)rows.push([f.date,"Pending","","","","",f.old??"","","","",f.newRate,"","","Basis Pending",f.note]);
+    else{const hp=b[2],ep=hp*impact,er=f.old*ep/100,act=f.newRate-f.old,ap=f.old?act/f.old*100:0;rows.push([f.date,b[3],b[0],b[1],b[1]-b[0],hp,f.old,ep,er,f.old+er,f.newRate,ap,ap-ep,status(ap,ep),f.note])}
+  });
+  const csv=rows.map(r=>r.map(v=>{const x=String(v??"");return /[",\n]/.test(x)?'"'+x.replace(/"/g,'""')+'"':x}).join(",")).join("\n");
+  downloadBlob("\ufeff"+csv,"Bridgeline_Freight_Rate_Control.csv","text/csv;charset=utf-8;");
+}
+function exportExcel(){
+  calculate();
+  if(typeof XLSX==="undefined"){alert("Excel library not loaded. Use CSV instead.");return;}
+  const impact=(+document.getElementById("impact").value||50)/100;
+  const auditRows=[["Freight Date","HSD Basis","Old HSD","Current HSD","HSD Diff","HSD %","Old Freight","Expected %","Expected Inc/Dec","Expected New Freight","Actual Freight","Actual %","Variance pp","Status","Recommendation"]];
+  [...freight].sort((a,b)=>a.date.localeCompare(b.date)).forEach(f=>{
+    const b=getBasisFor(f);
+    if(!b)auditRows.push([f.date,"Pending","","","","",f.old??"","","","",f.newRate,"","","Basis Pending",f.note]);
+    else{const hp=b[2],ep=hp*impact,er=f.old*ep/100,act=f.newRate-f.old,ap=f.old?act/f.old*100:0;auditRows.push([f.date,b[3],b[0],b[1],b[1]-b[0],hp,f.old,ep,er,f.old+er,f.newRate,ap,ap-ep,status(ap,ep),f.note]);}
+  });
+  const freightRows=[["Effective Date","Old Freight","New Freight","Change Rs","Change %","Source / Note"]];
+  [...freight].sort((a,b)=>a.date.localeCompare(b.date)).forEach(f=>{const c=f.old?f.newRate-f.old:"";freightRows.push([f.date,f.old??"",f.newRate,c,f.old?(c/f.old*100).toFixed(2)+"%":"",f.note]);});
+  const hsdRows=[["Start","End","Old HSD","Current HSD","Difference","Change %","Data Flag"]];
+  [...hsd].sort((a,b)=>a[0].localeCompare(b[0])).forEach(x=>hsdRows.push([x[0],x[1],x[2],x[3],x[4],x[5],x[6]||"OK"]));
+  const wb=XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(auditRows),"Date-wise Audit");
+  XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(freightRows),"Freight History");
+  XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(hsdRows),"HSD History");
+  XLSX.writeFile(wb,"Bridgeline_Freight_Rate_Control.xlsx");
+  setSaveStatus("Excel downloaded ✓");
+}
+function printPDF(){window.print();}
+
+/* =========================================================
+   CLEAR DATA
+   ========================================================= */
+function clearAllData(){
+  if(!confirm("This will DELETE all saved data and restore defaults. Continue?"))return;
+  localStorage.removeItem(STORAGE_KEY);
+  freight=[...defaultFreight];hsd=[...defaultHsd];basis={...defaultBasis};
+  persist();
+  render();renderFreight();renderHsd();updateKPIHeaders();calculate();
+  setSaveStatus("Reset done ✓");
+}
+
+/* =========================================================
+   TABS & EDIT / DELETE
+   ========================================================= */
+function tab(id,btn){
+  document.querySelectorAll(".panel").forEach(x=>x.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+  document.querySelectorAll("nav button, .mobile-nav button").forEach(x=>x.classList.remove("active"));
+  if(btn){btn.classList.add("active");}
+  else{
+    const labels={audit:"Audit",freight:"Freight",hsd:"HSD",calc:"Calc"};
+    document.querySelectorAll(".mobile-nav button").forEach(b=>{if(b.textContent.trim().endsWith(labels[id]))b.classList.add("active")});
+  }
+  if(id==="audit")renderTrend();
+}
+function editAuditRow(idx){
+  const f=freight[idx];if(!f)return;
+  const b=getBasisFor(f);
+  document.getElementById("cEffectiveDate").value=f.date;
+  document.getElementById("cFreight").value=f.old??"";
+  document.getElementById("cActual").value=f.newRate??"";
+  if(b){
+    const parts=String(b[3]||"").split("→").map(s=>s.trim());
+    document.getElementById("cOldDate").value=shortToIso(parts[0]||"");
+    document.getElementById("cNewDate").value=shortToIso(parts[1]||"");
+    document.getElementById("cOld").value=b[0];
+    document.getElementById("cNew").value=b[1];
+  }else{
+    document.getElementById("cOldDate").value="";
+    document.getElementById("cNewDate").value="";
+    document.getElementById("cOld").value="";
+    document.getElementById("cNew").value="";
+  }
+  tab("calc");
+  calculate();
+  setSaveStatus("Loaded "+f.date+" — change & Save");
+}
+function deleteAuditRow(idx){
+  const f=freight[idx];if(!f)return;
+  if(!confirm("Delete this freight entry ("+f.date+")?"))return;
+  freight.splice(idx,1);
+  persist();
+  render();renderFreight();updateKPIHeaders();
+  setSaveStatus("Deleted "+f.date);
+}
+function resetAll(){
+  document.getElementById("from").value="2026-06-27";
+  document.getElementById("to").value="2026-09-09";
+  document.getElementById("month").value="all";
+  document.getElementById("status").value="All";
+  document.getElementById("fuel").value="All";
+  document.getElementById("impact").value=50;
+  document.getElementById("searchInput").value="";
+  render();
+}
+
+/* =========================================================
+   THEME
+   ========================================================= */
+function toggleTheme(){
+  const cur=document.documentElement.getAttribute("data-theme");
+  const next=cur==="dark"?"light":"dark";
+  document.documentElement.setAttribute("data-theme",next);
+  document.getElementById("themeBtn").textContent=next==="dark"?"☀️":"🌙";
+  try{localStorage.setItem("bgl_theme",next);}catch(e){}
+}
+function loadTheme(){
+  try{
+    const t=localStorage.getItem("bgl_theme")||"light";
+    document.documentElement.setAttribute("data-theme",t);
+    document.getElementById("themeBtn").textContent=t==="dark"?"☀️":"🌙";
+  }catch(e){}
+}
+
+/* =========================================================
+   INIT
+   ========================================================= */
+loadTheme();
+loadStorage();
+render();renderFreight();renderHsd();calculate();updateKPIHeaders();
+
+["from","to","month","status","fuel","impact"].forEach(id=>{
+  const el=document.getElementById(id);
+  if(el)el.addEventListener("input",render);
+});
+["cOld","cNew","cFreight","cImpact","cActual","cEffectiveDate","cOldDate","cNewDate"].forEach(id=>{
+  const el=document.getElementById(id);
+  if(el)el.addEventListener("input",calculate);
+});
+document.getElementById("searchInput").addEventListener("input",render);
+
+window.addEventListener("beforeunload",persist);
+</script>
+</body>
+</html>

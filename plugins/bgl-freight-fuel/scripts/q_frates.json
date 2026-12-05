@@ -1,0 +1,1 @@
+{"jsonrpc": "2.0", "id": 30, "method": "tools/call", "params": {"name": "db_query", "arguments": {"sql": "SELECT effective_date, old_market, new_market, old_retail, new_retail, total_freight, remarks, hsd_basis_status FROM freight_rates WHERE deleted_at IS NULL ORDER BY effective_date DESC LIMIT 12", "params": []}}}

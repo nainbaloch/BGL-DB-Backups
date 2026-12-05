@@ -1,0 +1,1 @@
+{"jsonrpc": "2.0", "id": 3, "method": "tools/call", "params": {"name": "freight_calc", "arguments": {"distance_km": 612, "tonnage": 25, "rate_per_ton": 3544, "diesel_price": 357}}}

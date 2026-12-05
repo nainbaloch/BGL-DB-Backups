@@ -1,0 +1,39 @@
+===== SHEET: Corporate Summary (42x23) =====
+  C1: Bridgeline Global Logistics Pvt Ltd
+  V2: CHECK PSO NOW
+  C3: Management Report | 24-Oct-2026
+  A4: FREIGHT RATE CALCULATION SUMMARY
+  A5: Faisalabad | V5: PRINT / PDF
+  A7: COMBINED DETAIL
+  A8: Current Diesel | K8: 24-Oct-2026 - Rs 393.66/L | V8: SEND EMAIL
+  A9: Current Market Base Rate | K9: FORMULA[="Rs "&TEXT('Automation Settings'!B3,"#,##0")&"/T"] => Rs 3,128/T
+  A10: Current Retail Rate | K10: FORMULA[="Rs "&TEXT('Automation Settings'!B4,"#,##0")&"/T"] => Rs 575/T
+  A11: Current Combined Freight | K11: FORMULA[="Rs "&TEXT('Automation Settings'!B5,"#,##0")&"/T"] => Rs 3,703/T | V11: AI AUDIT
+  A12: Calculated Market Rate | K12: FORMULA[="Rs "&TEXT(INDEX('Daily Impact'!$F$2:$F$500,MATCH(MAX('Daily Impact'!$A$2:$A$500),'Daily Impact'!$A$2:$A$500,0)),"#,##0")&"/T"] => Rs 3,077/T
+  A13: Calculated Retail Rate | K13: FORMULA[="Rs "&TEXT(INDEX('Daily Impact'!$I$2:$I$500,MATCH(MAX('Daily Impact'!$A$2:$A$500),'Daily Impact'!$A$2:$A$500,0)),"#,##0")&"/T"] => Rs 632/T
+  A14: Calculated Combined Freight | K14: FORMULA[="Rs "&TEXT(INDEX('Daily Impact'!$J$2:$J$500,MATCH(MAX('Daily Impact'!$A$2:$A$500),'Daily Impact'!$A$2:$A$500,0)),"#,##0")&"/T"] => Rs 3,709/T
+  A15: Gap vs Recommended | K15: FORMULA[=IF(INDEX('Daily Impact'!$K$2:$K$500,MATCH(MAX('Daily Impact'!$A$2:$A$500),'Daily Impact'!$A$2:$A$500,0))<0,"-Rs "&TEXT(ABS(INDEX('Daily Impact'!$K$2:$K$500,MATCH(MAX('Daily Impact'!$A$2:$A$500),'Daily Impact'!$A$2:$A$500,0))),"#,##0")&"/T","Rs "&TEXT(INDEX('Daily Impact'!$K$2:$K$500,MATCH(MAX('Daily Impact'!$A$2:$A$500),'Daily Impact'!$A$2:$A$500,0)),"#,##0")&"/T")] => -Rs 6/T
+  A17: MARKET BASE RATE | K17: RETAIL RATE
+  A18: Detail | G18: Value | K18: Detail | Q18: Value
+  A19: Confirmed Rate | G19: FORMULA[="Rs "&TEXT('Automation Settings'!B3,"#,##0")&"/T"] => Rs 3,128/T | K19: Confirmed Rate | Q19: FORMULA[="Rs "&TEXT('Automation Settings'!B4,"#,##0")&"/T"] => Rs 575/T
+  A20: Diesel Change | G20: FORMULA[=TEXT(INDEX('Daily Impact'!$D$2:$D$500,MATCH(MAX('Daily Impact'!$A$2:$A$500),'Daily Impact'!$A$2:$A$500,0)),"0.00%")] => -3.28% | K20: Original Retail Base | Q20: FORMULA[="Rs "&TEXT('Automation Settings'!B6,"#,##0")&"/T"] => Rs 500/T
+  A21: 50% Impact | G21: FORMULA[=TEXT(INDEX('Daily Impact'!$E$2:$E$500,MATCH(MAX('Daily Impact'!$A$2:$A$500),'Daily Impact'!$A$2:$A$500,0)),"0.00%")] => -1.64% | K21: Original Diesel Base | Q21: FORMULA[="Rs "&TEXT('Automation Settings'!B8,"0.00")&"/L"] => Rs 255.14/L
+  A22: Calculated Rate | G22: FORMULA[="Rs "&TEXT(INDEX('Daily Impact'!$F$2:$F$500,MATCH(MAX('Daily Impact'!$A$2:$A$500),'Daily Impact'!$A$2:$A$500,0)),"#,##0")&"/T"] => Rs 3,077/T | K22: Cumulative 50% Impact | Q22: FORMULA[=TEXT(INDEX('Daily Impact'!$H$2:$H$500,MATCH(MAX('Daily Impact'!$A$2:$A$500),'Daily Impact'!$A$2:$A$500,0)),"0.00%")] => 26.45%
+  A23: Change vs Current | G23: FORMULA[=IF(INDEX('Daily Impact'!$F$2:$F$500,MATCH(MAX('Daily Impact'!$A$2:$A$500),'Daily Impact'!$A$2:$A$500,0))-'Automation Settings'!B3<0,"-Rs "&TEXT(ABS(INDEX('Daily Impact'!$F$2:$F$500,MATCH(MAX('Daily Impact'!$A$2:$A$500),'Daily Impact'!$A$2:$A$500,0))-'Automation Settings'!B3),"#,##0")&"/T","Rs "&TEXT(INDEX('Daily Impact'!$F$2:$F$500,MATCH(MAX('Daily Impact'!$A$2:$A$500),'Daily Impact'!$A$2:$A$500,0))-'Automation Settings'!B3,"#,##0")&"/T")] => -Rs 51/T | K23: Calculated Rate | Q23: FORMULA[="Rs "&TEXT(INDEX('Daily Impact'!$I$2:$I$500,MATCH(MAX('Daily Impact'!$A$2:$A$500),'Daily Impact'!$A$2:$A$500,0)),"#,##0")&"/T"] => Rs 632/T
+  K24: Gap vs Current | Q24: FORMULA[=IF('Automation Settings'!B4-INDEX('Daily Impact'!$I$2:$I$500,MATCH(MAX('Daily Impact'!$A$2:$A$500),'Daily Impact'!$A$2:$A$500,0))<0,"-Rs "&TEXT(ABS('Automation Settings'!B4-INDEX('Daily Impact'!$I$2:$I$500,MATCH(MAX('Daily Impact'!$A$2:$A$500),'Daily Impact'!$A$2:$A$500,0))),"#,##0")&"/T","Rs "&TEXT('Automation Settings'!B4-INDEX('Daily Impact'!$I$2:$I$500,MATCH(MAX('Daily Impact'!$A$2:$A$500),'Daily Impact'!$A$2:$A$500,0)),"#,##0")&"/T")] => -Rs 57/T
+  A25: Formula: New Market = Current Market × [1 + (Diesel % × 50%)] | K25: Formula: Retail = Original Retail × [1 + (Cumulative Diesel % × 50%)]
+  A26: FORMULA[=TEXT('Automation Settings'!B3,"#,##0")&" × [1 + ("&TEXT(INDEX('Daily Impact'!$D$2:$D$500,MATCH(MAX('Daily Impact'!$A$2:$A$500),'Daily Impact'!$A$2:$A$500,0)),"0.00%")&" × "&TEXT('Automation Settings'!B7,"0%")&")] = Rs "&TEXT(INDEX('Daily Impact'!$F$2:$F$500,MATCH(MAX('Daily Impact'!$A$2:$A$500),'Daily Impact'!$A$2:$A$500,0)),"#,##0")&"/T"] => 3,128 × [1 + (-3.28% × 50%)] = Rs 3,077/T | K26: FORMULA[=TEXT('Automation Settings'!B6,"#,##0")&" × [1 + ("&TEXT(INDEX('Daily Impact'!$G$2:$G$500,MATCH(MAX('Daily Impact'!$A$2:$A$500),'Daily Impact'!$A$2:$A$500,0)),"0.00%")&" × "&TEXT('Automation Settings'!B7,"0%")&")] = Rs "&TEXT(INDEX('Daily Impact'!$I$2:$I$500,MATCH(MAX('Daily Impact'!$A$2:$A$500),'Daily Impact'!$A$2:$A$500,0)),"#,##0")&"/T"] => 500 × [1 + (52.90% × 50%)] = Rs 632/T
+  A28: COMBINED FREIGHT - 02 OCT TO 22 OCT 2026 DATE-WISE IMPACT
+  A29: Date | C29: Diesel Rs/L | E29: Current Rate | G29: Recommended | I29: Impact | K29: Date | M29: Diesel Rs/L | O29: Current Rate | Q29: Recommended | S29: Impact
+  A30: 2026-10-02 | C30: 399.34 | E30: Rs 3,703/T | G30: Rs 3,754/T | I30: -Rs 51/T | K30: 2026-10-13 | M30: 396.85 | O30: Rs 3,703/T | Q30: Rs 3,742/T | S30: -Rs 39/T
+  A31: 2026-10-03 | C31: 399.34 | E31: Rs 3,703/T | G31: Rs 3,754/T | I31: -Rs 51/T | K31: 2026-10-14 | M31: 396.82 | O31: Rs 3,703/T | Q31: Rs 3,742/T | S31: -Rs 39/T
+  A32: 2026-10-04 | C32: 399.34 | E32: Rs 3,703/T | G32: Rs 3,754/T | I32: -Rs 51/T | K32: 2026-10-15 | M32: 396.65 | O32: Rs 3,703/T | Q32: Rs 3,741/T | S32: -Rs 38/T
+  A33: 2026-10-05 | C33: 399.34 | E33: Rs 3,703/T | G33: Rs 3,754/T | I33: -Rs 51/T | K33: 2026-10-16 | M33: 396.96 | O33: Rs 3,703/T | Q33: Rs 3,742/T | S33: -Rs 39/T
+  A34: 2026-10-06 | C34: 397.76 | E34: Rs 3,703/T | G34: Rs 3,746/T | I34: -Rs 43/T | K34: 2026-10-17 | M34: 396.96 | O34: Rs 3,703/T | Q34: Rs 3,742/T | S34: -Rs 39/T
+  A35: 2026-10-07 | C35: 395.85 | E35: Rs 3,703/T | G35: Rs 3,737/T | I35: -Rs 34/T | K35: 2026-10-18 | M35: 396.96 | O35: Rs 3,703/T | Q35: Rs 3,742/T | S35: -Rs 39/T
+  A36: 2026-10-08 | C36: 394.94 | E36: Rs 3,703/T | G36: Rs 3,733/T | I36: -Rs 30/T | K36: 2026-10-19 | M36: 396.96 | O36: Rs 3,703/T | Q36: Rs 3,742/T | S36: -Rs 39/T
+  A37: 2026-10-09 | C37: 395.72 | E37: Rs 3,703/T | G37: Rs 3,737/T | I37: -Rs 34/T | K37: 2026-10-20 | M37: 389.27 | O37: Rs 3,703/T | Q37: Rs 3,705/T | S37: -Rs 2/T
+  A38: 2026-10-10 | C38: 396.24 | E38: Rs 3,703/T | G38: Rs 3,739/T | I38: -Rs 36/T | K38: 2026-10-21 | M38: 389.8 | O38: Rs 3,703/T | Q38: Rs 3,708/T | S38: -Rs 5/T
+  A39: 2026-10-11 | C39: 396.24 | E39: Rs 3,703/T | G39: Rs 3,739/T | I39: -Rs 36/T | K39: 2026-10-22 | M39: 390.11 | O39: Rs 3,703/T | Q39: Rs 3,709/T | S39: -Rs 6/T
+  A40: 2026-10-12 | C40: 396.24 | E40: Rs 3,703/T | G40: Rs 3,739/T | I40: -Rs 36/T | K40: 2026-10-23 | M40: 391.75 | O40: Rs 3,703/T
+  A42: System Generated | BGL Freight Rate Monitoring System | Updated 22-Oct-2026

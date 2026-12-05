@@ -1,0 +1,42 @@
+<section id="calc" class="panel">
+  <div class="title-row">
+    <div><h2>HSD → freight calculator</h2><div class="sub">Exact 50% formula, run on any pair of values — click Save to send this entry to all three tables above</div></div>
+  </div>
+
+  <div class="card calc-input-card">
+    <div class="controls calc-controls">
+      <div><label>Old HSD date</label><input id="cOldDate" type="date" onchange="syncOldHsd()"></div>
+      <div><label>Old HSD <span style="font-weight:400;color:var(--muted)">(auto)</span></label><input id="cOld" type="number" step=".01" placeholder="auto-fills"></div>
+      <div><label>Current HSD date</label><input id="cNewDate" type="date"></div>
+      <div><label>Current HSD</label><input id="cNew" type="number" step=".01" placeholder="type manually"></div>
+      <div><label>Freight effective from</label><input id="cEffectiveDate" type="date"></div>
+      <div><label>Old freight</label><input id="cFreight" type="number" step="1" placeholder="type manually"></div>
+      <div><label>Impact %</label><input id="cImpact" type="number" value="50"></div>
+      <div><label>Actual freight</label><input id="cActual" type="number" step="1" placeholder="type manually"></div>
+      <div style="display:flex;align-items:end;gap:8px">
+        <button class="btn primary" style="width:100%" onclick="calculate()">Calculate</button>
+      </div>
+      <div style="display:flex;align-items:end">
+        <button class="btn" style="width:100%" onclick="saveDashboard()">Save this entry</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="kpi-strip">
+    <div class="kpi"><div class="label">HSD difference</div><div class="value" id="rDiff">—</div></div>
+    <div class="kpi"><div class="label">HSD change %</div><div class="value" id="rPct">—</div></div>
+    <div class="kpi"><div class="label">50% impact</div><div class="value" id="rImpact">—</div></div>
+    <div class="kpi"><div class="label">Expected freight</div><div class="value accent" id="rExpected">—</div></div>
+  </div>
+
+  <div class="result-layout">
+    <div class="result-source-card">
+      <div class="result-label">Result</div>
+      <div id="calcSourceResult"></div>
+    </div>
+    <div class="result-detail-card">
+      <div class="result-detail-head">Result</div>
+      <div id="calcResult"></div>
+    </div>
+  </div>
+</section>

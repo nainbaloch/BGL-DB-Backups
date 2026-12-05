@@ -1,0 +1,42 @@
+===== SHEET: Freight Recommendation (60x8) =====
+  A1: BGL Freight Revision Review Report
+  A4: LATEST FREIGHT | C4: CURRENT HSD | E4: FORMULA RETAIL | G4: RECOMMENDED FREIGHT
+  A5: FORMULA[='Automation Settings'!$B$5] => 3703 | C5: FORMULA[='Automation Settings'!$B$12] => 393.66 | E5: FORMULA[=INDEX('Daily Impact'!$I$2:$I$500,MATCH(MAX('Daily Impact'!$A$2:$A$500),'Daily Impact'!$A$2:$A$500,0))] => 632 | G5: FORMULA[=INDEX('Daily Impact'!$J$2:$J$500,MATCH(MAX('Daily Impact'!$A$2:$A$500),'Daily Impact'!$A$2:$A$500,0))] => 3709
+  A7: FORMULA[=MAX(Freight!$C$3:$C$100)] => 2026-09-14 | C7: FORMULA[='Automation Settings'!$B$11] => 2026-10-24 | E7: FORMULA[='Automation Settings'!$B$11] => 2026-10-24 | G7: FORMULA[='Automation Settings'!$B$11] => 2026-10-24
+  A10: Calculation | C10: Value
+  A11: Latest Local Freight | C11: FORMULA[='Automation Settings'!$B$3] => 3128
+  A12: Actual Retail Freight | C12: FORMULA[='Automation Settings'!$B$4] => 575
+  A13: Actual Total Freight | C13: FORMULA[='Automation Settings'!$B$5] => 3703
+  A14: HSD at Latest Freight Revision | C14: FORMULA[='Automation Settings'!$B$2] => 403.32
+  A15: Current HSD | C15: FORMULA[='Automation Settings'!$B$12] => 393.66
+  A16: Current Formula Retail | C16: FORMULA[=INDEX('Daily Impact'!$I$2:$I$500,MATCH(MAX('Daily Impact'!$A$2:$A$500),'Daily Impact'!$A$2:$A$500,0))] => 632
+  A17: Recommended Freight | C17: FORMULA[=INDEX('Daily Impact'!$J$2:$J$500,MATCH(MAX('Daily Impact'!$A$2:$A$500),'Daily Impact'!$A$2:$A$500,0))] => 3709
+  A18: Gap vs Recommended | C18: FORMULA[=INDEX('Daily Impact'!$K$2:$K$500,MATCH(MAX('Daily Impact'!$A$2:$A$500),'Daily Impact'!$A$2:$A$500,0))] => -6
+  A21: Freight Date | B21: Local Freight | C21: Retail Freight | D21: Actual Total | E21: Formula Retail | F21: Recommended Freight | G21: Gap | H21: Recommendation
+  A22: 2024-11-01 | B22: 2745 | C22: 500 | D22: 3245 | E22: 500 | F22: 3245 | G22: 0 | H22: Actual freight is aligned with the HSD-linked benchmark.
+  A23: 2025-05-16 | B23: 2850 | C23: 500 | D23: 3350 | E23: 499.634748628455 | F23: 3349.63474862846 | G23: -0.365251371544673 | H23: Actual freight is aligned with the HSD-linked benchmark.
+  A24: 2025-06-23 | B24: 2875 | C24: 500 | D24: 3375 | E24: 507.434183618237 | F24: 3382.43418361824 | G24: 7.43418361823751 | H24: An upward freight adjustment of Rs 7.43/ton is indicated.
+  A25: 2025-07-04 | B25: 2925 | C25: 500 | D25: 3425 | E25: 517.473105831181 | F25: 3442.47310583118 | G25: 17.4731058311804 | H25: An upward freight adjustment of Rs 17.47/ton is indicated.
+  A26: 2025-08-05 | B26: 2985 | C26: 500 | D26: 3485 | E26: 529.624577720589 | F26: 3514.62457772059 | G26: 29.6245777205886 | H26: An upward freight adjustment of Rs 29.62/ton is indicated.
+  A27: 2025-08-27 | B27: 2945 | C27: 500 | D27: 3445 | E27: 517.728731277017 | F27: 3462.72873127702 | G27: 17.7287312770168 | H27: An upward freight adjustment of Rs 17.73/ton is indicated.
+  A28: 2025-12-06 | B28: 3145 | C28: 500 | D28: 3645 | E28: 524.093211447841 | F28: 3669.09321144784 | G28: 24.093211447841 | H28: An upward freight adjustment of Rs 24.09/ton is indicated.
+  A29: 2025-12-13 | B29: 3345 | C29: 500 | D29: 3845 | E29: 524.093211447841 | F29: 3869.09321144784 | G29: 24.093211447841 | H29: An upward freight adjustment of Rs 24.09/ton is indicated.
+  A30: 2025-12-17 | B30: 3245 | C30: 500 | D30: 3745 | E30: 510.974482750774 | F30: 3755.97448275077 | G30: 10.9744827507734 | H30: An upward freight adjustment of Rs 10.97/ton is indicated.
+  A31: 2025-12-19 | B31: 3059 | C31: 500 | D31: 3559 | E31: 510.974482750774 | F31: 3569.97448275077 | G31: 10.9744827507734 | H31: An upward freight adjustment of Rs 10.97/ton is indicated.
+  A32: 2025-12-23 | B32: 2859 | C32: 500 | D32: 3359 | E32: 510.974482750774 | F32: 3369.97448275077 | G32: 10.9744827507734 | H32: An upward freight adjustment of Rs 10.97/ton is indicated.
+  A33: 2026-02-13 | B33: 2874 | C33: 500 | D33: 3374 | E33: 513.781185841597 | F33: 3387.7811858416 | G33: 13.7811858415967 | H33: An upward freight adjustment of Rs 13.78/ton is indicated.
+  A34: 2026-03-04 | B34: 2888 | C34: 546 | D34: 3434 | E34: 525.661346264393 | F34: 3413.66134626439 | G34: -20.3386537356068 | H34: Actual freight is Rs 20.34/ton above the HSD-linked benchmark.
+  A35: 2026-03-08 | B35: 3150 | C35: 546 | D35: 3696 | E35: 577.130715424369 | F35: 3727.13071542437 | G35: 31.1307154243691 | H35: An upward freight adjustment of Rs 31.13/ton is indicated.
+  A36: 2026-04-06 | B36: 3948 | C36: 546 | D36: 4494 | E36: 735.64147241931 | F36: 4683.64147241931 | G36: 189.64147241931 | H36: An upward freight adjustment of Rs 189.64/ton is indicated.
+  A37: 2026-04-12 | B37: 3333 | C37: 546 | D37: 3879 | E37: 640.348086336051 | F37: 3973.34808633605 | G37: 94.3480863360514 | H37: An upward freight adjustment of Rs 94.35/ton is indicated.
+  A38: 2026-05-31 | B38: 3230 | C38: 546 | D38: 3776 | E38: 638.0003847289 | F38: 3868.0003847289 | G38: 92.0003847288999 | H38: An upward freight adjustment of Rs 92.00/ton is indicated.
+  A39: 2026-06-21 | B39: 2875 | C39: 560 | D39: 3435 | E39: 579.786743425122 | F39: 3454.78674342512 | G39: 19.7867434251225 | H39: An upward freight adjustment of Rs 19.79/ton is indicated.
+  A40: 2026-07-19 | B40: 3008 | C40: 560 | D40: 3568 | E40: 619.210405413357 | F40: 3627.21040541336 | G40: 59.2104054133565 | H40: An upward freight adjustment of Rs 59.21/ton is indicated.
+  A41: 2026-07-25 | B41: 3098 | C41: 575 | D41: 3673 | E41: 644.301045553931 | F41: 3742.30104555393 | G41: 69.3010455539315 | H41: An upward freight adjustment of Rs 69.30/ton is indicated.
+  A42: 2026-08-03 | B42: 3159 | C42: 575 | D42: 3734 | E42: 651.765364063243 | F42: 3810.76536406324 | G42: 76.7653640632434 | H42: An upward freight adjustment of Rs 76.77/ton is indicated.
+  A43: 2026-08-17 | B43: 3099 | C43: 575 | D43: 3674 | E43: 644.744656163984 | F43: 3743.74465616398 | G43: 69.744656163984 | H43: An upward freight adjustment of Rs 69.74/ton is indicated.
+  A44: 2026-08-23 | B44: 2989 | C44: 575 | D44: 3564 | E44: 632.089503456712 | F44: 3621.08950345671 | G44: 57.0895034567116 | H44: An upward freight adjustment of Rs 57.09/ton is indicated.
+  A45: 2026-09-09 | B45: 3048 | C45: 575 | D45: 3623 | E45: 647.100864398766 | F45: 3695.10086439877 | G45: 72.1008643987657 | H45: An upward freight adjustment of Rs 72.10/ton is indicated.
+  A46: 2026-09-14 | B46: 3128 | C46: 575 | D46: 3703 | E46: 661.556521183695 | F46: 3789.5565211837 | G46: 86.5565211836952 | H46: An upward freight adjustment of Rs 86.56/ton is indicated.
+  A48: HSD Source: Pakistan State Oil (PSO) POL Archives | https://psopk.com/fuel-prices/pol/archives
+  A60: HSD Source: Pakistan State Oil (PSO) POL Archives | https://psopk.com/fuel-prices/pol/archives

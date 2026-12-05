@@ -1,0 +1,1 @@
+{"jsonrpc": "2.0", "id": 50, "method": "tools/call", "params": {"name": "db_query", "arguments": {"sql": "SELECT start_date, end_date, new_rate FROM hsd_rates WHERE deleted_at IS NULL AND start_date <= '2026-11-17' ORDER BY start_date DESC LIMIT 3", "params": []}}}

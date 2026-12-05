@@ -1,0 +1,18 @@
+{
+  "name": "bgl-freight-fuel",
+  "version": "0.1.0",
+  "description": "BGL Freight & Fuel WPF app control: SQLite DB access, freight calculator, app launch/stop, window automation, report export, DB backup",
+  "author": { "name": "BGL" },
+  "skills": "./skills",
+  "commands": "./commands",
+  "mcpServers": {
+    "bgl-freight-fuel-mcp": {
+      "command": "python",
+      "args": ["${CLAUDE_PLUGIN_ROOT}/scripts/mcp_server.py"],
+      "env": {
+        "BGL_DB_PATH": "%LOCALAPPDATA%\\BGLFreightFuel\\data\\bgl.sqlite3",
+        "BGL_EXE_PATH": "C:\\Users\\BGL Test T1\\Desktop\\BGL Freight & Fuel\\App\\BGLFreightFuel.exe"
+      }
+    }
+  }
+}

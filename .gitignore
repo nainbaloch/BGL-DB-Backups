@@ -1,0 +1,36 @@
+# Build outputs
+*.exe
+*.dll
+*.pdb
+*.zip
+
+# IDE and editor files
+.vs/
+.vscode/
+.idea/
+*.suo
+*.user
+
+# Temporary files
+*.tmp
+*.temp
+nul
+Thumbs.db
+.DS_Store
+
+# Mimosa security scan data
+.mimosa/
+
+# Video agent data
+.video_agent/
+
+# ZCode data
+.zcode/
+
+# Logs
+*.log
+
+# OS files
+Thumbs.db
+ehthumbs.db
+Desktop.ini

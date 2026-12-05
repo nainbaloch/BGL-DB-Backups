@@ -1,0 +1,11 @@
+===== SHEET: AI Audit (20x5) =====
+  A1: AI / CONTROL AUDIT | B1: STATUS | C1: CURRENT VALUE | D1: CHECK | E1: ACTION
+  A2: Latest PSO Rate | B2: PASS | C2: 393.66 | D2: Matches PSO effective 24-Oct-2026 | E2: No action
+  A3: Latest PSO Effective Date | B3: PASS | C3: 2026-10-24 | D3: Latest official effective rate through 24-Oct-2026 | E3: Carry forward 393.66 until next PSO change
+  A4: Implemented Freight Lock | B4: PASS | C4: Rs 3,703/T | D4: No approved freight revision after 14-Sep-2026 | E4: Do not overwrite
+  A5: Impact Sign Rule | B5: PASS | C5: Current - Recommended | D5: Negative when Recommended > Current | E5: Display negative in red
+  A6: Market Formula | B6: PASS | C6: 50% of Diesel % movement | D6: Base Diesel 403.32; Current Market 3,128 | E6: Locked
+  A7: Retail Formula | B7: PASS | C7: Cumulative 50% | D7: Original Retail 500; Original Diesel 255.14 | E7: Locked
+  A8: Duplicate Effective Dates | B8: PASS | C8: No duplicate effective dates | D8: V2 date/dedup correction applied 06-Oct-2026 | E8: Continue automatic dedupe
+  A9: Automation Health | B9: READY | C9: Python + VBA + Audit package | D9: Daily PSO check + Excel update + email/print hooks | E9: Install automation kit
+  A10: Source | B10: INFO | C10: https://psopk.com/fuel-prices/pol/archives | D10: Official Pakistan State Oil POL Archive | E10: Python updater validates before writing

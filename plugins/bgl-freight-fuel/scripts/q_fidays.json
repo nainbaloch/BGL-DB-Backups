@@ -1,0 +1,1 @@
+{"jsonrpc": "2.0", "id": 13, "method": "tools/call", "params": {"name": "db_query", "arguments": {"sql": "SELECT entry_date, tons, trips, deleted_at FROM freight_impact_days ORDER BY entry_date DESC LIMIT 40", "params": []}}}

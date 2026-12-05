@@ -1,0 +1,1 @@
+{"jsonrpc": "2.0", "id": 20, "method": "tools/call", "params": {"name": "db_query", "arguments": {"sql": "SELECT entry_date, tons, trips, deleted_at FROM freight_impact_days WHERE entry_date LIKE '2026-11-%' AND deleted_at IS NULL ORDER BY entry_date", "params": []}}}
