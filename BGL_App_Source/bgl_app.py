@@ -153,7 +153,7 @@ class FreightRow:
     percent: float | None = None; new_market: float | None = None
     old_retail: float | None = None; inc_retail: float | None = None
     new_retail: float | None = None; retail_percent: float | None = None
-    total_freight: float | None = None; remarks: str = ""
+    total_freight: float | None = None; diesel_rate: float | None = None; remarks: str = ""
     row_num: int = 0
 
 
@@ -250,7 +250,7 @@ def read_freight(path):
                 new_market=_num(_get(r, 7)), old_retail=_num(_get(r, 8)),
                 inc_retail=_num(_get(r, 9)), new_retail=_num(_get(r, 10)),
                 retail_percent=_num(_get(r, 11)), total_freight=_num(_get(r, 12)),
-                remarks=str(_get(r, 13) or ""), row_num=idx))
+                diesel_rate=_num(_get(r, 13)), remarks=str(_get(r, 14) or ""), row_num=idx))
         return out
     finally: wb.close()
 
@@ -309,7 +309,7 @@ def _legacy_read_settings(path):
         if "Freight" in wb.sheetnames:
             ws = wb["Freight"]
             for r in range(ws.max_row, 2, -1):
-                tf = _num(ws.cell(r, 13).value)
+                tf = _num(ws.cell(r, 14).value)  # total_freight moved to column 14
                 if tf is not None:
                     s.current_total = tf
                     s.market_rate = _num(ws.cell(r, 8).value) or s.market_rate
@@ -346,7 +346,7 @@ def save_freight_row_to_workbook(wb_path, row_data, edit_row_idx=None, adjust_pr
         else:
             target_row = 3
             for r in range(3, ws.max_row + 2):
-                if ws.cell(r, 3).value is None and ws.cell(r, 13).value is None:
+                if ws.cell(r, 3).value is None and ws.cell(r, 15).value is None:
                     target_row = r
                     break
                 target_row = r + 1
@@ -363,7 +363,8 @@ def save_freight_row_to_workbook(wb_path, row_data, edit_row_idx=None, adjust_pr
         ws.cell(target_row, 11).value = row_data.get("new_retail")
         ws.cell(target_row, 12).value = row_data.get("pct_ret")
         ws.cell(target_row, 13).value = row_data.get("total_freight")
-        ws.cell(target_row, 14).value = row_data.get("remarks") or ""
+        ws.cell(target_row, 14).value = row_data.get("diesel_rate")
+        ws.cell(target_row, 15).value = row_data.get("remarks") or ""
 
         if adjust_prev and edit_row_idx is None and target_row > 3 and row_data.get("start"):
             prev_end = ws.cell(target_row - 1, 4).value
@@ -1208,6 +1209,10 @@ class FreightDialog(QDialog):
         self.sp_total.setValue(float(self.initial_data.get("total_freight") or 0) or self._auto_total())
         form.addRow("Total Freight:", self.sp_total)
 
+        self.sp_diesel_rate = QDoubleSpinBox(); self.sp_diesel_rate.setRange(0, 5000); self.sp_diesel_rate.setDecimals(2)
+        self.sp_diesel_rate.setValue(float(self.initial_data.get("diesel_rate") or 0))
+        form.addRow("Diesel Rate (Rs/L):", self.sp_diesel_rate)
+
         self.txt_remarks = QLineEdit(); self.txt_remarks.setText(str(self.initial_data.get("remarks") or ""))
         form.addRow("Remarks:", self.txt_remarks)
 
@@ -1243,6 +1248,7 @@ class FreightDialog(QDialog):
             "old_market": om, "inc_mkt": inc_m, "pct_mkt": pct_m, "new_market": nm,
             "old_retail": ort, "inc_ret": inc_r, "pct_ret": pct_r, "new_retail": nrt,
             "total_freight": self.sp_total.value(),
+            "diesel_rate": self.sp_diesel_rate.value(),
             "remarks": self.txt_remarks.text().strip()
         }
 
@@ -1325,10 +1331,10 @@ class FreightScreen(QWidget):
         top.addWidget(self.btn_add); top.addWidget(self.btn_edit); top.addWidget(self.btn_del); top.addWidget(self.btn_refresh)
         v.addLayout(top)
 
-        self.table = QTableWidget(0, 11)
+        self.table = QTableWidget(0, 12)
         self.table.setHorizontalHeaderLabels(["Start", "End", "Old Market", "INC",
             "%", "New Market", "Old Retail", "INC Retail", "New Retail",
-            "Total Freight", "Remarks"])
+            "Total Freight", "Diesel Rate", "Remarks"])
         self.table.horizontalHeader().setSectionResizeMode(QHeaderView.ResizeToContents)
         self.table.horizontalHeader().setStretchLastSection(True)
         self.table.verticalHeader().setVisible(False)
@@ -1362,7 +1368,8 @@ class FreightScreen(QWidget):
             def f(x, d=0): return "" if x is None else f"{x:,.{d}f}"
             vals = [s(r.start), s(r.end), f(r.old_market), f(r.inc),
                     f(r.percent, 4), f(r.new_market), f(r.old_retail),
-                    f(r.inc_retail), f(r.new_retail), f(r.total_freight), r.remarks]
+                    f(r.inc_retail), f(r.new_retail), f(r.total_freight),
+                    f(r.diesel_rate, 2), r.remarks]
             for c, val in enumerate(vals):
                 item = QTableWidgetItem(val)
                 if c == 0: item.setData(Qt.UserRole, r.row_num)
@@ -1382,6 +1389,7 @@ class FreightScreen(QWidget):
             "old_retail": latest.new_retail if latest else 0,
             "new_retail": latest.new_retail if latest else 0,
             "total_freight": latest.total_freight if latest else 0,
+            "diesel_rate": latest.diesel_rate if latest else 0,
             "remarks": "Manual addition"
         }
         dlg = FreightDialog(self, initial_data=init)
@@ -1403,7 +1411,9 @@ class FreightScreen(QWidget):
             "start": r.start, "end": r.end,
             "old_market": r.old_market or 0, "new_market": r.new_market or 0,
             "old_retail": r.old_retail or 0, "new_retail": r.new_retail or 0,
-            "total_freight": r.total_freight or 0, "remarks": r.remarks
+            "total_freight": r.total_freight or 0,
+            "diesel_rate": r.diesel_rate or 0,
+            "remarks": r.remarks
         }
         dlg = FreightDialog(self, initial_data=init)
         if dlg.exec() == QDialog.Accepted:
@@ -1841,6 +1851,7 @@ class CalculatorScreen(QWidget):
             freight_data = {"start": eff_d, "end": eff_d, "total_freight": a,
                 "old_market": None, "inc_mkt": None, "pct_mkt": None, "new_market": None,
                 "old_retail": None, "inc_ret": None, "pct_ret": None, "new_retail": None,
+                "diesel_rate": n,
                 "remarks": f"From Calculator · HSD {old_d} -> {new_d} ({impact_pct:g}% impact)"}
             save_freight_row_to_workbook(wbp, freight_data,
                 edit_row_idx=fr_hit.row_num if fr_hit else None, adjust_prev=False)
